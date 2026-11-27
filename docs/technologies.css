@@ -1,0 +1,60 @@
+/* Shared technology marks; experience levels are shown on the skills page. */
+.tech-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.tech-label{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;line-height:1.55}
+.tech-label img{width:28px;height:28px;object-fit:contain;flex:none}
+.tech-context{display:block;margin-bottom:8px;color:var(--body)}
+.project-meta .tech-list{gap:10px 18px}
+.project-meta .tech-label img{width:24px;height:24px}
+.project-tile .tech{margin-top:14px;color:var(--body)}
+.project-tile .tech-list{gap:10px 16px}
+.project-tile .tech-label{gap:7px}
+.project-tile .tech-label img{width:22px;height:22px}
+.skills-head{padding-bottom:32px}
+.skill-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:24px 0 28px;border-block:1px solid var(--line);margin-bottom:36px}
+.skill-legend>div{display:flex;flex-direction:column;gap:5px}
+.skill-legend strong{font-size:18px;font-weight:650;color:var(--green)}
+.skill-legend span{font-size:16px;line-height:1.6;color:var(--body)}
+.skill-row{padding:32px 0}
+.skill-row h2{font-size:21px;line-height:1.5}
+.skill-row .tech-list{gap:11px 20px}
+.skill-row .tech-label img{width:30px;height:30px}
+.skill-level{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:17px;font-size:16px;color:var(--green);line-height:1.55}
+.skill-level b{font-weight:650;margin-right:4px}
+.level-bars{display:flex;align-items:center;gap:4px;flex:none}
+.level-bars i{display:block;width:19px;height:6px;border:1px solid #a6b8ad;border-radius:1px;background:white}
+.level-bars .filled{background:var(--green);border-color:var(--green)}
+.skill-level.collaboration{font-weight:600}
+.skill-row>p{max-width:590px}
+.skill-row>a,.skill-row>span{padding-top:2px}
+.skills-note{max-width:900px}
+@media(max-width:1040px){
+  .skill-row,.skill-table-head{grid-template-columns:32% 1fr 112px;gap:24px}
+  .skill-row h2{font-size:20px}
+  .skill-row .tech-list{gap:12px 16px}
+  .skill-legend{gap:24px}
+}
+@media(max-width:760px){
+  .skills-head{padding-bottom:26px}
+  .skill-legend{grid-template-columns:1fr;gap:15px;padding:22px 0;margin-bottom:0}
+  .skill-legend>div{display:grid;grid-template-columns:132px 1fr;align-items:baseline;gap:12px}
+  .skill-legend strong{font-size:16px;white-space:nowrap}
+  .skill-legend span{font-size:16px}
+  .skill-row{grid-template-columns:1fr;gap:14px;padding:28px 0}
+  .skill-row:first-of-type{border-top:0}
+  .skill-row h2{font-size:21px}
+  .skill-row .tech-list{gap:12px 22px}
+  .skill-row .tech-label img{width:28px;height:28px}
+  .skill-level{margin-top:15px;font-size:16px}
+  .skill-row>p{margin-top:2px}
+  .project-meta .tech-label{gap:7px}
+  .project-meta .tech-list{gap:9px 15px}
+  .project-meta .tech-label img{width:22px;height:22px}
+}
+@media(max-width:350px){
+  .skill-legend>div{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .skill-legend{gap:18px;padding:14px 0;margin-bottom:18px}
+  .skill-level,.level-bars i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .skill-row{break-inside:avoid}
+}

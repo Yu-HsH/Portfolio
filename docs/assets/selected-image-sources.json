@@ -1,0 +1,34 @@
+{
+  "getout": {
+    "file": "getout-presentation-cover.png",
+    "source": "GetOut_발표_PPT_템플릿적용(2).pptx",
+    "slide": 1,
+    "source_media": "ppt/media/image1.png",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "4a1c0ee2238c7a4d3ec964f07a82c8bed175f6c3e359b05d9823b29410af4e82",
+    "caption": "최종 발표 자료의 대표 이미지"
+  },
+  "tingle": {
+    "file": "backgrounds/tingle-cafe-background.webp",
+    "source": "image(8).webp",
+    "role": "사용자가 지정한 장식용 페이지 배경",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "505ecc6faa98fd5a0350b5d0f88cacd8034497eac8657adc00d9ef8a0c3ef48c"
+  },
+  "melly": {
+    "file": "melly-landing.png",
+    "source": "shots.zip/desktop-home.png",
+    "role": "Melly 랜딩페이지 원본 캡처",
+    "dimensions": [
+      1440,
+      900
+    ],
+    "sha256": "b55ca3365d1bed8c29092dfefeb45902ff7c73b59a2720088f536cfc7fa7a0dd"
+  }
+}

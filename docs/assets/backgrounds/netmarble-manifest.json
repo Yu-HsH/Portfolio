@@ -1,0 +1,201 @@
+{
+  "source": "NetmarbleNeo_Portfolio_final.pptx",
+  "purpose": "넷마블 포트폴리오에서 프로젝트별 원본 배경만 추출하여 웹에 재사용",
+  "editing": "None. Byte-for-byte ZIP extraction; no cropping, color changes, drawing, or re-encoding.",
+  "assets": [
+    {
+      "project": "Wiki Race",
+      "key": "wiki",
+      "source_pptx": "NetmarbleNeo_Portfolio_final.pptx",
+      "source_media": "ppt/media/image19.jpg",
+      "file": "wiki-netmarble-background.jpg",
+      "width_px": 1600,
+      "height_px": 900,
+      "format": "JPEG",
+      "bytes": 73349,
+      "sha256": "0dddcb06dd6197e7be17dfb36e00825a677ab7c8c19b9aee2441884cad87d2a2",
+      "original_bytes_preserved": true,
+      "visible_text": false,
+      "text_check": "Visual inspection of the entire original image; no text found",
+      "description": "정글 유적, 나뭇잎, 옅은 지도 선",
+      "slides": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "slide_placements": [
+        {
+          "slide": 4,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 5,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 6,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 7,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 8,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 9,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 10,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        }
+      ],
+      "visual_notes": "원본 이미지 자체가 이미 밝게 처리된 배경. 중앙에 넓은 빈 공간이 있으며 가장자리에 일러스트 배치. 웹에서 별도 opacity를 강하게 낮추지 않아도 본문 사용에 적합."
+    },
+    {
+      "project": "GetOut",
+      "key": "getout",
+      "source_pptx": "NetmarbleNeo_Portfolio_final.pptx",
+      "source_media": "ppt/media/image20.jpg",
+      "file": "getout-netmarble-background.jpg",
+      "width_px": 1600,
+      "height_px": 900,
+      "format": "JPEG",
+      "bytes": 99875,
+      "sha256": "e4d6fde61f155601f7fb569f0389b74384656cc38346312788b20b9885348a2a",
+      "original_bytes_preserved": true,
+      "visible_text": false,
+      "text_check": "Visual inspection of the entire original image; no text found",
+      "description": "노을, 집과 마당, 울타리와 랜턴",
+      "slides": [
+        11,
+        12
+      ],
+      "slide_placements": [
+        {
+          "slide": 11,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 12,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        }
+      ],
+      "visual_notes": "원본 이미지 자체가 이미 밝게 처리된 배경. 중앙에 넓은 빈 공간이 있으며 가장자리에 일러스트 배치. 웹에서 별도 opacity를 강하게 낮추지 않아도 본문 사용에 적합."
+    },
+    {
+      "project": "Melly",
+      "key": "melly",
+      "source_pptx": "NetmarbleNeo_Portfolio_final.pptx",
+      "source_media": "ppt/media/image21.jpg",
+      "file": "melly-netmarble-background.jpg",
+      "width_px": 1600,
+      "height_px": 900,
+      "format": "JPEG",
+      "bytes": 49572,
+      "sha256": "c5321ff498d0b761e27cd68f69226838628ad9cb52eaae7590eff6b0b0f88c73",
+      "original_bytes_preserved": true,
+      "visible_text": false,
+      "text_check": "Visual inspection of the entire original image; no text found",
+      "description": "무대 조명, 영상 통화 창, 카메라",
+      "slides": [
+        14,
+        15
+      ],
+      "slide_placements": [
+        {
+          "slide": 14,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 15,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        }
+      ],
+      "visual_notes": "원본 이미지 자체가 이미 밝게 처리된 배경. 중앙에 넓은 빈 공간이 있으며 가장자리에 일러스트 배치. 웹에서 별도 opacity를 강하게 낮추지 않아도 본문 사용에 적합."
+    },
+    {
+      "project": "캠퍼스 위치 탐색",
+      "key": "campus",
+      "source_pptx": "NetmarbleNeo_Portfolio_final.pptx",
+      "source_media": "ppt/media/image22.jpg",
+      "file": "campus-netmarble-background.jpg",
+      "width_px": 1600,
+      "height_px": 900,
+      "format": "JPEG",
+      "bytes": 70146,
+      "sha256": "0ac40e2ad2464511d30fac71c178643e73b983de2eae6fae56a4e0048da4db11",
+      "original_bytes_preserved": true,
+      "visible_text": false,
+      "text_check": "Visual inspection of the entire original image; no text found",
+      "description": "캠퍼스 건물, 경로와 위치 핀, 스마트폰 지도",
+      "slides": [
+        16,
+        17
+      ],
+      "slide_placements": [
+        {
+          "slide": 16,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        },
+        {
+          "slide": 17,
+          "x_emu": 0,
+          "y_emu": 0,
+          "width_emu": 12191695,
+          "height_emu": 6858000
+        }
+      ],
+      "visual_notes": "원본 이미지 자체가 이미 밝게 처리된 배경. 중앙에 넓은 빈 공간이 있으며 가장자리에 일러스트 배치. 웹에서 별도 opacity를 강하게 낮추지 않아도 본문 사용에 적합."
+    }
+  ],
+  "missing": [
+    {
+      "project": "Tingle",
+      "reason": "원본 18장에 Tingle 프로젝트가 포함되지 않아 대응 배경 없음"
+    }
+  ]
+}

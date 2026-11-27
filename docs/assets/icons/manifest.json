@@ -1,0 +1,170 @@
+{
+  "source": "Devicon project",
+  "source_repository": "https://github.com/devicons/devicon",
+  "license_source": "https://raw.githubusercontent.com/devicons/devicon/master/LICENSE",
+  "license_file": "LICENSE-devicon.txt",
+  "license": "MIT (repository); brand names and logos remain trademarks of their respective owners",
+  "notes": "Unmodified upstream SVG files, names simplified locally. Mockito, Naver Map, Volley and GMS not in the checked Devicon catalog; use text for these. Photon Engine logo is a brand logo, not a Fusion-specific mark.",
+  "icons": [
+    {
+      "technology": "Python",
+      "file": "python.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2",
+      "bytes": 2300,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "FastAPI",
+      "file": "fastapi.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "7ef41f6a363b00ff595e6d0b933c025c92cbfae29dc1df24b2f6eb8b476ee486",
+      "bytes": 3065,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "C#",
+      "file": "csharp.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "7093478d0888e22a224b6fa832da6c9ffd14c433de8bd14aab0c1cb50925f3ee",
+      "bytes": 851,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Unity",
+      "file": "unity.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/unity/unity-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "92f5736155fc1d6a4829b6b5798e0821f56ba7b61d2999c0fca6840cc1f7b6af",
+      "bytes": 879,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Java",
+      "file": "java.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d",
+      "bytes": 1540,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Spring",
+      "file": "spring.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "4bae92720d27acb7d8cde3bed758a26aed07cd81c353f59ab379b8dd651ff973",
+      "bytes": 943,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Android",
+      "file": "android.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "d6c8aa6c2b94c90ff02c1b7e89f9cf863d54db59b459b8b287c19bfb8e664c41",
+      "bytes": 3827,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "React",
+      "file": "react.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f",
+      "bytes": 2387,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Vite",
+      "file": "vitejs.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "f84e50febcb3a2a81399c9a1ae76d96dc235428202f91610b6f36bfb5b62051a",
+      "bytes": 1276,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "JavaScript",
+      "file": "javascript.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c",
+      "bytes": 1144,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Supabase",
+      "file": "supabase.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "bb8d502577de5e864437542bc2655b5d4d4782589386fc4583d912f46ac73181",
+      "bytes": 1067,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "PostgreSQL",
+      "file": "postgresql.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443",
+      "bytes": 9178,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Git",
+      "file": "git.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983",
+      "bytes": 778,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Jira",
+      "file": "jira.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/jira/jira-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "e5010dd0056d130e32fa3d0dc589aa1288370b525b4123658ea6eb90f53ca1db",
+      "bytes": 1092,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Socket.IO",
+      "file": "socketio.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "8eb3ff7176fc26c34c8e3c6887d71717193ff0ae4529de9419ce628413bfb6fb",
+      "bytes": 1306,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    },
+    {
+      "technology": "Photon Engine",
+      "file": "photonengine.svg",
+      "source_url": "https://raw.githubusercontent.com/devicons/devicon/master/icons/photonengine/photonengine-original.svg",
+      "repository": "https://github.com/devicons/devicon",
+      "sha256": "e5fba4bc3d5c05d2722fd89c994b28017e8199a9bd4bea01b80ebba4e6652fc2",
+      "bytes": 4748,
+      "viewBox": "0 0 128 128",
+      "svg_safety": "No scripts, external href/src, event handlers or external CSS URLs"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/* Text-free artwork reused from the earlier Netmarble portfolio. */
+.project-page{isolation:isolate;background:#fff}
+.project-page::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--project-art);
+  background-position:var(--art-position,center);
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.project-wiki{--project-art:url("assets/backgrounds/wiki-netmarble-background.jpg");--art-mobile-position:28% center}
+.project-getout{--project-art:url("assets/backgrounds/getout-netmarble-background.jpg");--art-mobile-position:76% center}
+.project-melly{--project-art:url("assets/backgrounds/melly-netmarble-background.jpg");--art-mobile-position:78% center}
+.project-campus{--project-art:url("assets/backgrounds/campus-netmarble-background.jpg");--art-mobile-position:84% center}
+/* Tingle uses the user-selected café artwork with a readable white wash. */
+.project-tingle{--project-art:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url("assets/backgrounds/tingle-cafe-background.webp");--art-mobile-position:24% center}
+.project-media.getout img{object-position:65% center}
+.other-row img.melly-thumb{object-fit:contain}
+.hero-figure.cover-art img{height:auto;object-fit:contain}
+.project-page .footer{background:rgba(255,255,255,.3)}
+@media(max-width:760px){
+  .project-page::before{background-position:var(--art-mobile-position,center)}
+}
+@media print{
+  .project-page::before{display:none}
+}
