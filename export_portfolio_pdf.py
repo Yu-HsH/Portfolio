@@ -42,6 +42,87 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
 
+
+def _pdf_links(reader):
+    """Collect active link targets to make sure optimization does not strip them."""
+    urls = set()
+    for page in reader.pages:
+        for ref in page.get("/Annots", []) or []:
+            try:
+                annot = ref.get_object()
+                action = annot.get("/A")
+                if action:
+                    action = action.get_object()
+                    uri = action.get("/URI")
+                    if uri:
+                        urls.add(str(uri))
+            except (TypeError, ValueError, KeyError):
+                continue
+    return urls
+
+
+def _optimize_for_upload(path):
+    """Recompress photos, not pages/text. Keep 19 pages, outlines and links."""
+    import subprocess
+    original = PdfReader(str(path))
+    source_page_count = len(original.pages)
+    source_outlines = len(original.outline)
+    source_links = _pdf_links(original)
+    source_text = sum(len(p.extract_text() or "") for p in original.pages)
+    max_bytes = 9_850_000  # below 10 MB by both decimal and binary conventions
+    if path.stat().st_size < max_bytes:
+        print(f"PDF already below limit: {path.stat().st_size:,} bytes")
+        return
+
+    # Try the highest quality first, only stepping down when needed.
+    for dpi, jpeg in [(180, 86), (165, 85), (150, 82), (140, 80)]:
+        candidate = path.with_name("portfolio_optimized_candidate.pdf")
+        cmd = [
+            "gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE",
+            "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6",
+            "-dDetectDuplicateImages=true", "-dSubsetFonts=true",
+            "-dCompressFonts=true",
+            "-dDownsampleColorImages=true",
+            "-dColorImageDownsampleType=/Bicubic",
+            f"-dColorImageResolution={dpi}",
+            "-dColorImageDownsampleThreshold=1.0",
+            "-dDownsampleGrayImages=true",
+            "-dGrayImageDownsampleType=/Bicubic",
+            f"-dGrayImageResolution={dpi}",
+            "-dGrayImageDownsampleThreshold=1.0",
+            "-dAutoFilterColorImages=false",
+            "-dColorImageFilter=/DCTEncode",
+            "-dAutoFilterGrayImages=false",
+            "-dGrayImageFilter=/DCTEncode",
+            f"-dJPEGQ={jpeg}",
+            f"-sOutputFile={candidate}", str(path),
+        ]
+        subprocess.run(cmd, check=True)
+        size = candidate.stat().st_size
+        compressed = PdfReader(str(candidate))
+        page_count = len(compressed.pages)
+        outlines = len(compressed.outline)
+        target_links = _pdf_links(compressed)
+        text_count = sum(len(p.extract_text() or "") for p in compressed.pages)
+        retained_links = source_links.issubset(target_links)
+        text_ok = text_count >= source_text * 0.98
+        structure_ok = (
+            page_count == source_page_count
+            and outlines == source_outlines
+            and retained_links and text_ok
+        )
+        print(f"Optimization {dpi}dpi Q{jpeg}: {size:,} bytes; "
+              f"pages={page_count}, bookmarks={outlines}, "
+              f"links={len(target_links)}/{len(source_links)}, "
+              f"text={text_count}/{source_text}, intact={structure_ok}")
+        if structure_ok and size <= max_bytes:
+            candidate.replace(path)
+            print(f"Using compressed PDF: {path.stat().st_size:,} bytes")
+            return
+        candidate.unlink(missing_ok=True)
+    raise RuntimeError("Could not reduce PDF under 10 MB while retaining pages, bookmarks and links")
+
+
 def main():
     for name, _ in PAGES:
         if not (DOCS / name).is_file():
@@ -115,7 +196,9 @@ def main():
         raise RuntimeError("PDF is incomplete")
     if OUTPUT.stat().st_size < 25000:
         raise RuntimeError("PDF is unexpectedly small")
-    print(f"Created {OUTPUT}: {len(result.pages)} pages, {OUTPUT.stat().st_size} bytes")
+    _optimize_for_upload(OUTPUT)
+    final = PdfReader(str(OUTPUT))
+    print(f"Created {OUTPUT}: {len(final.pages)} pages, {OUTPUT.stat().st_size:,} bytes")
 
 if __name__ == "__main__":
     main()
