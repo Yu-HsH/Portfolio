@@ -62,65 +62,58 @@ def _pdf_links(reader):
 
 
 def _optimize_for_upload(path):
-    """Recompress photos, not pages/text. Keep 19 pages, outlines and links."""
-    import subprocess
+    """Recompress images in place. Keep vector text, hyperlinks and bookmarks."""
+    import pymupdf
+
     original = PdfReader(str(path))
-    source_page_count = len(original.pages)
+    source_pages = len(original.pages)
     source_outlines = len(original.outline)
     source_links = _pdf_links(original)
-    source_text = sum(len(p.extract_text() or "") for p in original.pages)
-    max_bytes = 9_850_000  # below 10 MB by both decimal and binary conventions
-    if path.stat().st_size < max_bytes:
-        print(f"PDF already below limit: {path.stat().st_size:,} bytes")
+    source_text = "".join(p.extract_text() or "" for p in original.pages)
+    budget = 9_850_000  # strictly below 10 MB in decimal and binary conventions
+    if path.stat().st_size <= budget:
         return
 
-    # Try the highest quality first, only stepping down when needed.
-    for dpi, jpeg in [(180, 86), (165, 85), (150, 82), (140, 80)]:
+    # Recompress only image streams, starting with settings close to print quality.
+    settings = [
+        (260, 240, 93),
+        (220, 200, 90),
+        (200, 180, 88),
+        (None, 175, 87),
+        (None, 150, 84),
+    ]
+    for threshold, dpi, quality in settings:
         candidate = path.with_name("portfolio_optimized_candidate.pdf")
-        cmd = [
-            "gs", "-q", "-dSAFER", "-dBATCH", "-dNOPAUSE",
-            "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.6",
-            "-dDetectDuplicateImages=true", "-dSubsetFonts=true",
-            "-dCompressFonts=true",
-            "-dDownsampleColorImages=true",
-            "-dColorImageDownsampleType=/Bicubic",
-            f"-dColorImageResolution={dpi}",
-            "-dColorImageDownsampleThreshold=1.0",
-            "-dDownsampleGrayImages=true",
-            "-dGrayImageDownsampleType=/Bicubic",
-            f"-dGrayImageResolution={dpi}",
-            "-dGrayImageDownsampleThreshold=1.0",
-            "-dAutoFilterColorImages=false",
-            "-dColorImageFilter=/DCTEncode",
-            "-dAutoFilterGrayImages=false",
-            "-dGrayImageFilter=/DCTEncode",
-            f"-dJPEGQ={jpeg}",
-            f"-sOutputFile={candidate}", str(path),
-        ]
-        subprocess.run(cmd, check=True)
-        size = candidate.stat().st_size
-        compressed = PdfReader(str(candidate))
-        page_count = len(compressed.pages)
-        outlines = len(compressed.outline)
-        target_links = _pdf_links(compressed)
-        text_count = sum(len(p.extract_text() or "") for p in compressed.pages)
-        retained_links = source_links.issubset(target_links)
-        text_ok = text_count >= source_text * 0.98
-        structure_ok = (
-            page_count == source_page_count
-            and outlines == source_outlines
-            and retained_links and text_ok
+        with pymupdf.open(str(path)) as document:
+            document.rewrite_images(
+                dpi_threshold=threshold, dpi_target=dpi, quality=quality,
+                lossy=True, lossless=True, bitonal=False
+            )
+            document.save(
+                str(candidate), garbage=4, deflate=True,
+                deflate_images=True, deflate_fonts=True
+            )
+        reader = PdfReader(str(candidate))
+        links = _pdf_links(reader)
+        target_text = "".join(p.extract_text() or "" for p in reader.pages)
+        valid = (
+            len(reader.pages) == source_pages
+            and len(reader.outline) == source_outlines
+            and source_links.issubset(links)
+            and target_text == source_text
         )
-        print(f"Optimization {dpi}dpi Q{jpeg}: {size:,} bytes; "
-              f"pages={page_count}, bookmarks={outlines}, "
-              f"links={len(target_links)}/{len(source_links)}, "
-              f"text={text_count}/{source_text}, intact={structure_ok}")
-        if structure_ok and size <= max_bytes:
+        size = candidate.stat().st_size
+        print(f"Image recompression {dpi}dpi Q{quality}: {size:,} bytes; "
+              f"pages={len(reader.pages)}, bookmarks={len(reader.outline)}, "
+              f"links={len(links)}/{len(source_links)}, "
+              f"searchable text unchanged={target_text == source_text}, "
+              f"valid={valid}", flush=True)
+        if valid and size <= budget:
             candidate.replace(path)
-            print(f"Using compressed PDF: {path.stat().st_size:,} bytes")
+            print(f"Compressed PDF saved: {path.stat().st_size:,} bytes", flush=True)
             return
         candidate.unlink(missing_ok=True)
-    raise RuntimeError("Could not reduce PDF under 10 MB while retaining pages, bookmarks and links")
+    raise RuntimeError("No image-only compression setting met the PDF size and quality checks")
 
 
 def main():
