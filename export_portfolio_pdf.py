@@ -87,7 +87,7 @@ def main():
                     Promise.resolve() : new Promise(ok=>{i.onload=ok;i.onerror=ok})));
                 }""")
                 broken=tab.evaluate("""() => [...document.images]
-                  .filter(i => !i.complete || !i.naturalWidth).map(i => i.src)""")
+                  .filter(i => i.getAttribute('src') && (!i.complete || !i.naturalWidth)).map(i => i.src)""")
                 if broken:
                     raise RuntimeError(f"Broken images on {name}: {broken[:5]}")
                 data = tab.pdf(print_background=True, prefer_css_page_size=True)
