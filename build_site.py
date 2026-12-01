@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'docs'
 SITE = 'https://yu-hsh.github.io/Portfolio'
 GH = 'https://github.com/Yu-HsH'
-PDF = GH + '/Portfolio/blob/main/Hwang_Seonghyeon_Portfolio_v1.6.pdf'
+PDF = SITE + '/Hwang_Seonghyeon_Web_Portfolio.pdf'
 JIRA = 'https://ssafy.atlassian.net/browse/'
 WIKI = GH + '/wiki'
 WIKI_LOG = WIKI + '/blob/main/docs/ops/CUTOVER-LOG-2026-08-27.md'
@@ -73,7 +73,7 @@ def page(filename, title, body, active='projects'):
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 황성현</title><meta name="description" content="황성현의 게임·웹·IoT 프로젝트와 기술, 구현·운영·검증 경험을 소개합니다."><meta name="theme-color" content="#1c5a43"><link rel="canonical" href="{SITE}/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="technologies.css"><link rel="stylesheet" href="project-backgrounds.css"><script src="site.js" defer></script></head>
 <body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="{skill_active}" href="skills.html">기술스택</a><a href="index.html#about">소개</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main id="main" class="wrap">{body}</main>
-<footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{ext(GH,'GitHub')}{ext(PDF,'기존 PDF')}</div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{ext(GH,'GitHub')}{ext(PDF,'PDF 다운로드')}</div></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="프로젝트 이미지 크게 보기"><button class="close" type="button" autofocus>닫기</button><img alt=""><p></p></dialog></body></html>'''
     (OUT/filename).write_text(html,encoding='utf-8')
 

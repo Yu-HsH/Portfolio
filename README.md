@@ -1,6 +1,6 @@
 # 황성현 개발자 포트폴리오
 
-**[웹 포트폴리오 보기](https://yu-hsh.github.io/Portfolio/)**
+**[웹 포트폴리오 보기](https://yu-hsh.github.io/Portfolio/)** · **[통합 PDF 다운로드](https://yu-hsh.github.io/Portfolio/Hwang_Seonghyeon_Web_Portfolio.pdf)**
 
 게임·웹·IoT 프로젝트에서 맡은 역할과 구현·운영·검증 경험을 정리했습니다.
 
@@ -49,3 +49,9 @@ GitHub Pages 게시 경로는 `main` 브랜치의 `/docs`입니다.
 - [공통 포트폴리오 v1.6 PPTX](Hwang_Seonghyeon_Portfolio_v1.6.pptx)
 - [넷마블 네오 포트폴리오](NetmarbleNeo_Portfolio_final.pdf)
 - [현대오토에버 포트폴리오](황성현_현대오토에버_포트폴리오.pdf)
+
+## 통합 웹 포트폴리오 PDF
+
+[통합 PDF 다운로드](https://yu-hsh.github.io/Portfolio/Hwang_Seonghyeon_Web_Portfolio.pdf) · `docs/Hwang_Seonghyeon_Web_Portfolio.pdf`
+
+`export_portfolio_pdf.py`와 GitHub Actions를 이용해 웹사이트 7개 화면을 차례대로 PDF로 연결합니다. PDF 목차 북마크가 포함되어 있으며, 동영상은 클릭 가능한 미리보기 이미지와 웹 원본 링크로 표시됩니다.
