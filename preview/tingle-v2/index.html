@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tingle 포트폴리오: 양방향 매칭 규칙 검증, 100문항 개인 분석의 Python 이식, 근거 기반 설명 생성.">
+  <title>Tingle — 포트폴리오 검토안</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="https://yu-hsh.github.io/Portfolio/">황성현 <span>개발 포트폴리오</span></a>
+      <nav class="header-nav" aria-label="페이지 메뉴">
+        <a href="#matching">매칭 규칙</a><a href="#parity">분석 이식</a><a href="#explanation">설명 생성</a>
+        <a class="button button-small pdf-download" href="Tingle_Portfolio_Preview_v2.pdf" download>PDF 다운로드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="project-name">
+      <div class="hero-copy">
+        <p class="eyebrow">AI 서버 · 계산 규칙 검증 · IoT 연동</p>
+        <h1 id="project-name">Tingle</h1>
+        <p class="hero-headline">설문 기반 성향 매칭 서비스</p>
+        <p class="hero-description">100문항 응답으로 나와 상대의 성향·선호를 분석하고, 앱과 키링으로 만남을 연결하는 팀 프로젝트.</p>
+        <dl class="project-facts">
+          <div><dt>기간</dt><dd>2026.10–11</dd></div>
+          <div><dt>팀</dt><dd>6명</dd></div>
+          <div><dt>기술</dt><dd>Python · FastAPI · GMS</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/tingle-keyring.jpg" alt="기판과 배터리가 연결된 Tingle 키링 시제품 두 대" width="1056" height="720">
+        <figcaption>키링 제작·펌웨어는 IoT 파트 담당</figcaption>
+      </figure>
+    </section>
+
+    <section class="container ownership" aria-labelledby="role-title">
+      <h2 id="role-title">내가 맡은 부분</h2>
+      <div class="role-grid">
+        <article>
+          <h3>매칭 계약·검산 기준</h3>
+          <ul class="bullet-list"><li>양방향 점수·입력 상태·경계 사례 정리</li><li>BE·IoT가 비교할 입력과 기대값 공유</li></ul>
+        </article>
+        <article>
+          <h3>개인 분석 Python 코어</h3>
+          <ul class="bullet-list"><li>팀의 JS 참조 구현을 서버로 이식</li><li>성향 점수·유형·설명 결과 대조</li></ul>
+        </article>
+        <article>
+          <h3>설명 생성 서버</h3>
+          <ul class="bullet-list"><li>승인된 근거 안에서 설명 생성</li><li>근거 검사·실패 시 규칙 문장 반환</li></ul>
+        </article>
+      </div>
+      <p class="ownership-note">매칭 알고리즘은 팀에서 설계했습니다. 제 담당은 계산 계약·서버 이식·검증·설명 생성입니다.</p>
+    </section>
+
+    <section class="feature-section" id="matching" aria-labelledby="matching-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 · 양방향 매칭</p>
+          <h2 id="matching-title">두 방향의 점수와 정보 충분도를 함께 판정</h2>
+        </div>
+        <div class="case-layout">
+          <div class="matching-demo" aria-label="기록된 매칭 검증 사례">
+            <div class="demo-heading"><h3>검증 기록의 입력 예시</h3><span class="meta">100점 기준</span></div>
+            <div class="case-selector" role="group" aria-label="검증 사례 선택">
+              <button type="button" data-case="unbalanced" aria-pressed="true">한쪽 점수 부족</button>
+              <button type="button" data-case="normal" aria-pressed="false">정상</button>
+              <button type="button" data-case="unknown" aria-pressed="false">응답 정보 부족</button>
+            </div>
+            <div class="case-display" aria-live="polite" aria-atomic="true">
+              <div class="score-row"><div class="score-label"><span>내 선호 → 상대 응답</span><strong id="score-a">33.33</strong></div><div class="score-track"><span id="score-a-bar" class="score-fill low" style="width:33.3333333333%"></span></div></div>
+              <div class="score-row"><div class="score-label"><span>상대 선호 → 내 응답</span><strong id="score-b">100</strong></div><div class="score-track"><span id="score-b-bar" class="score-fill" style="width:100%"></span></div></div>
+              <div class="score-summary"><div><span class="meta">조화평균 · 2ab ÷ (a + b)</span><strong id="harmonic-score">약 50</strong></div><div><span class="meta">최종 판정</span><strong id="match-status" class="status rejected">미매칭</strong></div></div>
+              <p class="case-reason" id="case-reason">한 방향이 50점 미만이므로, 조화평균이 약 50이어도 매칭하지 않음.</p>
+            </div>
+          </div>
+          <div class="case-copy">
+            <dl class="reason-list">
+              <div><dt>판정 기준</dt><dd><ul class="bullet-list"><li>각 방향 점수 50점 이상</li><li>각 방향 정보 충분도 70% 이상</li><li>필수 조건에 위반·판단 불가 항목이 없어야 함</li><li>조화평균으로 양방향 점수 요약</li></ul></dd></div>
+              <div><dt>입력 처리</dt><dd><ul class="bullet-list"><li>‘상관없음’은 평가 대상에서 제외</li><li>필요한 실제 응답이 없으면 정보 충분도에 반영</li></ul></dd></div>
+              <div><dt>내 담당</dt><dd><ul class="bullet-list"><li>입력 상태·버전·경계 사례를 계약으로 정리</li><li>서버·기기가 같은 기대값을 비교하도록 검산 기준 공유</li></ul></dd></div>
+            </dl>
+            <div class="result-band"><strong>PC 고정 사례 37개 비교</strong><p>기존 26개와 추가 경계 11개로 정상·점수 부족·정보 부족·버전 불일치 판정 확인.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container parity-section" id="parity" aria-labelledby="parity-title">
+      <div class="section-heading"><p class="eyebrow">02 · 개인 분석 이식</p><h2 id="parity-title">JS의 계산 결과를 Python에서도 유지</h2></div>
+      <div class="parity-layout">
+        <div>
+          <p class="section-description">팀의 JS 참조 구현을 Python 코어로 이식했습니다.</p>
+          <div class="choice-note"><strong>선택 이유</strong><p>언어별 기본 합산·반올림은 결과가 달라질 수 있어, 같은 입력의 결과를 유지하도록 JS의 계산 순서·정렬 규칙을 보존.</p></div>
+          <dl class="implementation-list">
+            <div><dt>덧셈 순서</dt><dd>JS와 같은 순서로 하나씩 더해 중간 결과 유지</dd></div>
+            <div><dt>반올림</dt><dd>음수가 없는 점수에 <code>floor(x + 0.5)</code> 적용</dd></div>
+            <div><dt>동점 정렬</dt><dd>거리 → 유형 이름 순으로 정렬 기준 고정</dd></div>
+          </dl>
+          <ul class="bullet-list analysis-scope"><li>성향 점수·유형 분류·설명·참고 유형 계산 이식</li><li>정상·모름·정보 부족·동점·분류 경계값 대조</li></ul>
+        </div>
+        <div class="verification-panel">
+          <h3>같은 입력을 두 구현에 넣고 비교</h3>
+          <div class="comparison-flow"><span>JS 참조 구현</span><span class="flow-equals" aria-hidden="true">↔</span><span>Python 코어</span></div>
+          <table class="verification-table"><caption>대조한 표본</caption><tbody><tr><th scope="row">합성 응답</th><td>147개</td></tr><tr><th scope="row">경계 프로필</th><td>8개</td></tr><tr><th scope="row">선호 일치 조합</th><td>5,832개</td></tr></tbody></table>
+          <div class="parity-result"><strong>해당 표본의 최대 절대오차 0.0</strong><ul class="bullet-list"><li>수치 항목: 총 367,518개 비교</li><li>개인 분석 코어 pytest 115개 통과</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explanation-section" id="explanation" aria-labelledby="explanation-title">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">03 · 근거 기반 설명</p><h2 id="explanation-title">근거를 확인하고, 실패 시 규칙 문장 반환</h2></div>
+        <div class="explanation-layout">
+          <div class="screen-pair">
+            <figure><img src="assets/tingle-reason.jpg" alt="앱의 우리가 만난 이유 화면: 연락 빈도, 만나는 주기, 데이트 계획에 대한 공통 응답을 설명" width="877" height="544" loading="lazy"><figcaption>매칭 이유</figcaption></figure>
+            <figure><img src="assets/tingle-question.jpg" alt="앱의 대화 질문 화면: 선호하는 대화 주제와 대화 방식에 관한 세 가지 질문" width="879" height="565" loading="lazy"><figcaption>대화 질문</figcaption></figure>
+          </div>
+          <div class="explanation-copy">
+            <p class="scope-label">설명 생성 서버 담당 · 화면은 팀 앱 예시</p>
+            <ol class="explanation-flow"><li>승인된 근거 전달</li><li>설명 생성·근거 검사</li><li>검사 통과 문장 또는 규칙 문장 반환</li></ol>
+            <ul class="bullet-list"><li>점수·매칭 판정은 계산 규칙으로 결정</li><li>근거 ID와 문장 범위를 검사한 뒤 설명 사용</li><li>시간 초과·모델 오류·검사 실패 시 규칙 기반 설명 반환</li><li>생성 대기 중 권한이 바뀌면 후속 호출 중단</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="demo-layout">
+        <div><h2 id="demo-title">기기 시연</h2><ul class="bullet-list"><li>팀에서 제작한 키링 동작 영상</li><li>키링 제작·펌웨어는 IoT 파트 담당</li><li>저는 계산 계약·검산 기준·연동 규격 담당</li></ul></div>
+        <figure class="video-figure"><video controls playsinline preload="metadata" poster="assets/tingle-keyring.jpg" aria-label="Tingle 키링 동작 시연"><source src="assets/tingle-demo-web.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다. <a href="https://yu-hsh.github.io/Portfolio/assets/tingle-demo-web.mp4">시연 영상 열기</a></video></figure>
+      </div>
+    </section>
+
+    <section class="evidence-section">
+      <div class="container">
+        <p class="record-note">검증 범위: 2026.10–11 프로젝트 기록. PC 고정 사례 37개와 개인 분석 코어 MR의 pytest 115개를 각각 확인한 결과입니다.</p>
+        <details><summary>코드와 검증 기록</summary><div class="source-grid">
+          <div><h3>구현</h3><ul class="source-list">
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/reference/survey-20261021/mockup/dist/engine100.mjs">매칭 점수·조화평균·허용 조건</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/personal_analysis/core.py">Python 개인 분석 코어</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/scripts/check_personal_parity.py">JS/Python 결과 비교 스크립트</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/match_explanation/service.py">설명 생성·실패 처리</a> · <a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/match_explanation/grounding.py">근거 검사</a></li>
+          </ul></div>
+          <div><h3>담당·검증 이력</h3><ul class="source-list">
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-36">매칭 계약과 담당 범위 · #36</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-147">PC 고정 사례 37개 · #147</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-142">Python 이식·오차 대조·115 PASS · #142</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-144">설명 생성 서버 · #144</a> · <a href="https://ssafy.atlassian.net/browse/S15P31E106-145">후속 계약 검증 · #145</a></li>
+          </ul></div>
+        </div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="container page-footer"><span>Tingle · 포트폴리오 검토안</span><a href="https://yu-hsh.github.io/Portfolio/tingle.html">기존 Tingle 페이지</a><a class="pdf-download" href="Tingle_Portfolio_Preview_v2.pdf" download>PDF 다운로드</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
