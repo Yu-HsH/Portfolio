@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetOut · 황성현 포트폴리오</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <main>
+    <section class="sheet" aria-labelledby="project-title">
+      <header class="page-top"><span class="identity">황성현</span><span>GetOut · Player &amp; Sound</span></header>
+
+      <div class="project-heading">
+        <div><h1 id="project-title">GetOut</h1></div>
+        <p class="project-facts"><span>2026.08–09</span><span>5인 팀 프로젝트</span></p>
+      </div>
+      <h2 class="lead">플레이어 조작·전투 반응·사운드 구현</h2>
+      <div class="intro-line"><p>집주인 1명과 도둑 4명이 대결하는 온라인 파티게임</p><p class="tech">Unity · C# · Photon Fusion</p></div>
+
+      <figure class="game-figure attack-sequence">
+        <div class="attack-views">
+          <div class="attack-reference">
+            <p class="view-label">1인칭 플레이 · 팀 홍보영상</p>
+            <div class="sequence-frame"><img src="../../docs/assets/getout/attack-swing-10872.jpg" alt="1인칭 플레이 화면에서 방망이를 휘두르는 장면"><p>근접 공격 장면</p></div>
+          </div>
+          <div class="attack-observer">
+            <p class="view-label">3인칭 공격 동작 · 다른 참가자 시점</p>
+            <div class="observer-grid">
+              <div class="sequence-frame"><div class="observer-image"><img src="../../docs/assets/getout/observer-attack-before.png" alt="다른 참가자의 화면에서 아바타가 방망이를 세운 모습"></div><p>스윙 전</p></div>
+              <div class="sequence-frame"><div class="observer-image"><img src="../../docs/assets/getout/observer-attack-swing.png" alt="다른 참가자의 화면에서 아바타가 방망이를 휘두르는 모습"></div><p>스윙 중</p></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><a href="https://yu-hsh.github.io/Portfolio/getout.html#feature-title">공격 영상 보기</a></figcaption>
+      </figure>
+
+      <section class="ownership" aria-labelledby="ownership-title">
+        <h2 class="section-title" id="ownership-title">담당 기능</h2>
+        <dl class="role-list">
+          <div><dt>조작과 이동</dt><dd>이동·달리기·스태미나·점프·시점을 네트워크 입력과 상태에 연결</dd></div>
+          <div><dt>전투와 연출</dt><dd>피해·행동불능·둔화·넉백과 복귀 규칙, 플레이어 애니메이션 구현</dd></div>
+          <div><dt>UI와 사운드</dt><dd>실제 상태의 HUD 연결, 효과음 재생·AudioSource 풀·믹서 연결</dd></div>
+        </dl>
+      </section>
+
+      <section class="attack" aria-labelledby="attack-title">
+        <h2 class="section-title" id="attack-title">승인된 공격을 3인칭 동작으로 연결</h2>
+        <div class="flow" aria-label="팀원의 공격 승인 신호를 받아 본인이 상태를 확인하고 캐릭터 모션으로 연결한 흐름">
+          <div class="flow-item"><span class="flow-owner">Interaction 담당</span><strong>공격 승인 신호</strong><small>Host가 승인한 공격</small></div>
+          <svg class="connector" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H21M16 3L21 8L16 13"/></svg>
+          <div class="flow-item own"><span class="flow-owner">내 구현 · Player</span><strong>승인 상태 감지</strong><small>AttackSequence 변화 확인</small></div>
+          <svg class="connector" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8H21M16 3L21 8L16 13"/></svg>
+          <div class="flow-item own"><span class="flow-owner">내 구현 · Animator</span><strong>3인칭 상체 스윙</strong><small>다른 참가자에게 공격 동작 표시</small></div>
+        </div>
+        <ul class="compact-list">
+          <li>거부된 공격의 모션을 막기 위해 클릭 입력 대신 Host 승인 순번 사용</li>
+          <li>전체 Animator 배속 대신 상체 공격 속도만 조절해 하체 이동 유지</li>
+          <li>프라이팬은 클립 0.767초를 재사용 대기 0.35초에 맞춰 약 2.19배속 설정</li>
+        </ul>
+        <div class="result"><span class="result-label">2인 실기 확인</span><ul class="compact-list"><li>Host·Client 간 원격 공격 표시 · 거부된 공격 미재생</li><li>공격 중 하체 이동 유지 · 피격 모션 우선 전환</li></ul></div>
+      </section>
+
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/">yu-hsh.github.io/Portfolio</a></span><span class="source-link"><a href="https://ssafy.atlassian.net/browse/S15P21E101-414">구현·검증 기록</a></span><span>황성현 · 1 / 2</span></footer>
+    </section>
+
+    <section class="sheet" aria-labelledby="improvement-title">
+      <header class="page-top"><span class="identity">황성현</span><span>GetOut · 문제 해결</span></header>
+      <h1 class="page-title" id="improvement-title">참가자 퇴장 시 입력 정지 해결</h1>
+      <ul class="compact-list problem-intro"><li>발생 조건: 5인 플레이 중 비호스트 1명 퇴장</li><li>증상: 남은 전원의 이동·시점 입력 정지</li></ul>
+
+      <div class="before-after" aria-label="입력 수명주기 수정 전후 설명">
+        <section class="comparison before"><p class="comparison-label">수정 전</p><h2>원격 아바타가<br>공용 입력까지 해제</h2><div class="people" aria-hidden="true"><i class="person stopped"></i><i class="person stopped"></i><i class="person stopped"></i><i class="person stopped"></i><i class="person left"></i></div><p class="condition">한 명 퇴장</p><p class="outcome">남은 전원 입력 정지</p><div class="code-label">OnDisable → 공용 액션 해제</div></section>
+        <section class="comparison after"><p class="comparison-label">수정 후</p><h2>입력 권한을 확인하고<br>내가 켠 액션만 해제</h2><div class="people" aria-hidden="true"><i class="person active"></i><i class="person active"></i><i class="person active"></i><i class="person active"></i><i class="person left"></i></div><p class="condition">한 명 퇴장</p><p class="outcome">남은 전원 입력 유지</p><div class="code-label">권한 확인 + actionsEnabled</div></section>
+      </div>
+
+      <div class="fix-detail">
+        <h2 class="section-title">입력의 수명주기를 소유권에 맞춰 변경</h2>
+        <ul class="compact-list">
+          <li>팀원의 재현·분석으로 공용 입력 액션의 해제 경로 확인</li>
+          <li>액션 사본은 연결 코드 증가로 보류. OnEnable에서 권한을 확인할 수 없어 관리 시점 변경</li>
+          <li>Spawned/Despawned에서 입력 권한을 확인하고 자신이 켠 액션만 해제</li>
+        </ul>
+      </div>
+      <div class="result prominent"><span class="result-label">5인 재검증</span><ul class="compact-list"><li>빌드 4개 + 에디터 1개로 비호스트 퇴장 재현</li><li>비호스트 1명 퇴장 후 남은 4명 모두 이동·시점 입력 유지</li></ul></div>
+
+      <section class="sound" aria-labelledby="sound-title">
+        <h2 class="section-title" id="sound-title">3D 효과음의 객체 생성·파괴 제거</h2>
+        <p>재생마다 임시 객체를 생성·파괴하는 PlayClipAtPoint를<br>AudioSource 풀로 전환하고 SFX 믹서에 연결</p>
+        <div class="sound-comparison">
+          <div><span class="sound-label">이전</span><p>임시 객체 생성 <b>·</b> 재생 <b>·</b> 제거</p></div>
+          <div class="reused"><span class="sound-label">변경</span><p>풀에서 선택 <b>·</b> 재생 <b>·</b> 재사용</p></div>
+        </div>
+        <ul class="compact-list sound-list">
+          <li>새 소리 무시·풀 확장을 비교해, 고정 개수에서 가장 오래된 소스를 중단하고 재사용</li>
+          <li>초기 풀 16개: 5인 발소리 중첩 10개 + 기타 약 5개 + 여유 1개</li>
+          <li>SoundManager 하위에 소스를 두어 해당 참가자의 씬에서 관리</li>
+        </ul>
+        <div class="sound-result"><span class="result-label">테스트 씬 확인</span><ul class="compact-list"><li>3D 효과음 연속 재생 시 추가 객체 생성·파괴 없이 재사용</li><li>2D·3D 효과음에 SFX 음소거 적용</li></ul></div>
+      </section>
+
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/">yu-hsh.github.io/Portfolio</a></span><div class="evidence-links"><a href="https://ssafy.atlassian.net/browse/S15P21E101-306">입력 수정 기록</a><a href="https://ssafy.atlassian.net/browse/S15P21E101-389">사운드 개선 기록</a></div><span>황성현 · 2 / 2</span></footer>
+    </section>
+  </main>
+</body>
+</html>

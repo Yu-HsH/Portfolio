@@ -130,13 +130,11 @@ wiki+=case('사용자가 플레이하는 흐름까지 확인', '''<div class="tw
 wiki+=next_project('getout.html','GetOut')
 page('wiki.html','Wiki Race',wiki)
 
-getout=project_hero('GetOut','집주인 1명과 도둑 4명이<br>금고를 두고 대결하는 온라인 파티게임','2026.08–09 · 5인 팀','Player · Sound · Unity 연결·실기 검증','C# · Unity 6 · Photon Fusion','AI 보조로 이동·상태·사운드를 구현했습니다. 후반에는 코드를 검토하고 Unity에 연결해 실제 플레이로 확인했습니다.',figure('getout-presentation-cover.png','GetOut 최종 발표 자료의 첫 대표 이미지','최종 발표 자료의 대표 이미지','hero-figure cover-art'))
-getout+=case('첫 이동에서 시작된 낙하 오류', '''<div class="two-col"><div><p>생성 직후에는 정상 위치에 있던 캐릭터가 첫 이동에서 떨어졌습니다. AI 보조 계측 코드로 이동 전후의 좌표를 비교했습니다.</p><p>상태 권한이 없는 클라이언트의 <span class="code-name">CharacterController</span>를 재활성화해 현재 위치로 초기화하도록 조건을 좁혔습니다.</p></div><div><table class="data-table"><caption>당시 계측 로그 · 위치 (x, y, z)</caption><thead><tr><th>확인 시점</th><th>좌표</th></tr></thead><tbody><tr><td>생성 직후</td><td>(3.00, 1.04, 0.00)</td></tr><tr><td>첫 이동 직전</td><td>(3.00, 1.04, 0.00)</td></tr><tr class="changed"><td>첫 이동 직후</td><td>(-2.42, 0.00, -10.00)</td></tr></tbody></table><p class="scope">제 2인 실기에서는 낙하가 재현되지 않았습니다. 동료는 실제 2·5인 로비와 이탈·재입장을 추가 확인했습니다.</p></div></div>''',('오류 추적 기록',JIRA+'S15P21E101-295'))
-getout+=case('계산과 네트워크 상태의 책임 분리', '''<div class="system-map"><div class="system-part"><h3 class="code-name">HealthCalculator</h3><p>피해·회복·상태·남은 시간을 계산합니다.</p></div><div class="system-part owned"><h3 class="code-name">PlayerHealthController</h3><p>네트워크 상태·권한·변경 이벤트를 관리합니다.</p></div></div><div class="two-col" style="margin-top:30px"><p>행동 불능·둔화 타이머를 나누고, 담당자와 피해 요청과 상태 조회 방식을 맞췄습니다.</p><div><p class="proof-secondary">순수 계산 EditMode 테스트 16종 통과</p><p class="scope">조건·타이머·부활 분기를 확인한 결과입니다. 실제 네트워크 플레이는 별도로 확인했습니다.</p></div></div>''',('계산 계층 검증',JIRA+'S15P21E101-92'))
-getout+=case('씬이 바뀌어도 이어지는 사운드', '''<div class="two-col"><div><p>Fusion이 사운드 객체를 다른 씬으로 옮긴 뒤에도 볼륨 API가 이전 씬의 식별자로 대상을 찾는 문제가 있었습니다.</p><p>씬 이동 시 이전 등록을 정리하고 새 씬에 등록하도록 수정했습니다. 객체가 사라질 때는 실제 등록에 사용한 식별자로 정리했습니다.</p></div><dl class="result-list"><div><dt>씬 이동</dt><dd>이전 등록 정리 · 새 씬에 등록</dd></div><div><dt>객체 제거</dt><dd>실제 등록 키로 정리</dd></div><div><dt>확인한 결과</dt><dd>볼륨 0.1 적용·재조회 값 일치, 실제 소리 감소</dd></div></dl></div>''',('사운드 이슈',JIRA+'S15P21E101-390'))
-getout+=case('실제 플레이 화면','<div class="screen-pair">'+figure('getout-play.jpg','GetOut 실제 온라인 플레이 화면','팀의 실제 온라인 플레이 화면')+figure('getout-scene.jpg','GetOut 집주인 시점의 실제 플레이 화면','집주인 시점의 실제 플레이 화면')+'</div>')
-getout+=next_project('melly.html','Melly')
-page('getout.html','GetOut',getout)
+# Keep the approved GetOut page as its own source so rebuilds preserve its layout.
+(OUT / 'getout.html').write_text(
+    (ROOT / 'content/getout/page.html').read_text(encoding='utf-8'),
+    encoding='utf-8',
+)
 
 melly=project_hero('Melly','팬과 인플루언서를 순서대로 연결하는<br>1:1 영상 팬미팅 서비스','2026.07–08 · 6인 팀','팀장·PM · 통합 QA · Java 백엔드 수정','팀 기술: React · Spring Boot · Redis · LiveKit','화면·대기열·호출 전환·영상 통화가 이어지는 흐름을 확인했습니다. 자막 AI 요청의 Java 예외 처리와 Mockito 검사 항목을 직접 수정했습니다.',figure('melly-landing.png','Melly 랜딩페이지','Melly 랜딩페이지','hero-figure cover-art'))
 melly+=case('자막 오류가 통화 호출을 깨뜨리지 않도록', '''<div class="two-col"><div><p>자막 요청에서 발생하는 <span class="code-name">RuntimeException</span>은 경고 로그로 남기고, 통화 호출 상태는 유지하도록 수정했습니다.</p><p>호출 응답·통화 세션 ID, CALLED 상태·호출 횟수, Redis 호출 선점에 대한 Mockito 기대값을 함께 변경했습니다.</p></div><dl class="result-list"><div><dt>자막 요청 예외</dt><dd>경고 로그</dd></div><div><dt>호출 응답·세션 ID</dt><dd>유지</dd></div><div><dt>호출 상태·횟수</dt><dd>유지</dd></div><div><dt>Redis 호출 선점</dt><dd>releaseClaim 호출하지 않음</dd></div></dl></div><p class="scope">이 사례는 예외 처리 코드와 Mockito 검사 항목의 변경까지 확인했습니다.</p>''',('수정 커밋',MELLY_COMMIT))

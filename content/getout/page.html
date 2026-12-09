@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetOut · 황성현 포트폴리오</title>
+  <link rel="canonical" href="https://yu-hsh.github.io/Portfolio/getout.html">
+  <meta name="description" content="온라인 플레이어의 조작·전투 반응과 연출을 구현하고, 다인 플레이의 입력 문제를 해결한 경험입니다.">
+  <meta name="theme-color" content="#164b3b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="getout.css">
+  <script src="getout.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="index.html#projects" aria-label="황성현 포트폴리오 홈"><span class="monogram" aria-hidden="true">HS</span><span>황성현<span class="identity-note">개발자 포트폴리오</span></span></a>
+      <nav class="header-nav" aria-label="페이지 메뉴"><a href="#ownership">담당 기능</a><a href="#improvement">문제 해결</a><a class="button button-small" href="GetOut_Portfolio.pdf" target="_blank" rel="noopener">PDF 2쪽 보기</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" aria-labelledby="project-title">
+      <div class="hero-copy">
+        <h1 id="project-title">GetOut</h1>
+        <p class="hero-headline">플레이어 조작·전투 반응·사운드 구현</p>
+        <p class="hero-description">집주인 1명과 도둑 4명이 금고를 두고 대결하는<br class="desktop-break"> 온라인 파티게임입니다.</p>
+        <dl class="project-facts"><div><dt>기간</dt><dd>2026.08–09</dd></div><div><dt>팀 규모</dt><dd>5명</dd></div><div><dt>담당</dt><dd>Player · Sound</dd></div></dl>
+        <ul class="tech-list" aria-label="사용 기술"><li><img src="assets/getout/icons/unity.svg" alt="" width="20" height="20">Unity 6</li><li><img src="assets/getout/icons/csharp.svg" alt="" width="20" height="20">C#</li><li><img src="assets/getout/icons/photonengine.svg" alt="" width="20" height="20">Photon Fusion</li></ul>
+      </div>
+      <figure class="hero-media">
+        <button class="image-button" type="button" data-lightbox="assets/getout/getout-presentation-cover.png" data-caption="GetOut 최종 발표 자료의 대표 이미지"><img src="assets/getout/getout-presentation-cover.png" alt="GetOut의 집과 캐릭터가 담긴 최종 발표 대표 이미지" width="1672" height="941" fetchpriority="high"><span class="image-zoom" aria-hidden="true">크게 보기</span></button>
+      </figure>
+    </section>
+
+    <section class="ownership container" id="ownership" aria-labelledby="ownership-title">
+      <div class="section-heading"><h2 id="ownership-title">담당 기능</h2></div>
+      <div class="role-grid">
+        <article><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4v24M4 16h24M12 8l4-4 4 4M12 24l4 4 4-4M8 12l-4 4 4 4M24 12l4 4-4 4"/></svg></span><h3>조작과 이동</h3><ul class="bullet-list"><li>이동·달리기·점프·시점 구현</li><li>스태미나와 네트워크 입력 연결</li></ul></article>
+        <article><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m17 3-10 15h8l-1 11 11-17h-9z"/></svg></span><h3>전투 반응과 연출</h3><ul class="bullet-list"><li>피해·상태·넉백·복귀 처리</li><li>이동·피격·공격 애니메이션 연결</li></ul></article>
+        <article><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 12h6l7-6v20l-7-6H4zM22 11a7 7 0 0 1 0 10M26 7a13 13 0 0 1 0 18"/></svg></span><h3>HUD와 사운드</h3><ul class="bullet-list"><li>플레이어 체력을 HUD에 반영</li><li>효과음·소스 풀·믹서 구성</li></ul></article>
+      </div>
+      <ul class="ownership-note bullet-list"><li><strong>팀 협업:</strong> 접속·세션은 Network, 공격·함정 판정은 Interaction 담당</li></ul>
+    </section>
+
+    <section class="feature-section" aria-labelledby="feature-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="feature-title">승인된 공격을 3인칭 동작으로 연결</h2></div>
+        <div class="feature-layout">
+          <div class="attack-media-stack">
+          <figure class="play-figure motion-figure">
+            <div class="motion-media">
+              <video id="attack-video" controls muted loop playsinline preload="metadata" poster="assets/getout/attack-before-10852.jpg" aria-label="팀 홍보영상 속 1인칭 방망이 근접 공격 장면" aria-describedby="attack-video-caption">
+                <source src="assets/getout/getout-melee-motion.mp4" type="video/mp4">
+                <a href="assets/getout/getout-melee-motion.mp4">근접 공격 영상 다운로드</a>
+              </video>
+            </div>
+            <figcaption id="attack-video-caption">1인칭 플레이 · 팀 홍보영상</figcaption>
+          </figure>
+          <figure class="observer-figure">
+            <div class="observer-media">
+              <video id="observer-attack-video" controls muted loop playsinline preload="metadata" poster="assets/getout/observer-attack-poster.jpg" aria-label="다른 참가자 화면에서 본 3인칭 아바타의 방망이 공격 장면" aria-describedby="observer-attack-caption">
+                <source src="assets/getout/getout-observer-attack.mp4" type="video/mp4">
+                <a href="assets/getout/getout-observer-attack.mp4">다른 참가자 시점의 공격 영상 다운로드</a>
+              </video>
+            </div>
+            <figcaption id="observer-attack-caption">
+              3인칭 공격 동작 · 다른 참가자 시점
+            </figcaption>
+          </figure>
+          </div>
+          <div class="feature-detail">
+            <div class="flow" aria-label="팀의 공격 승인 신호를 본인의 플레이어 애니메이션에 연결"><div class="flow-item"><span class="scope-label">Interaction · 팀원</span><strong>공격 승인 판정</strong><ul class="bullet-list"><li>쿨다운·무기 보유 조건 확인</li></ul></div><span class="flow-connector" aria-hidden="true"></span><div class="flow-item own"><span class="scope-label">Player · 내 구현</span><strong>3인칭 상체 스윙 연결</strong><ul class="bullet-list"><li>AttackSequence 변화 감지</li><li>원격 아바타에 모션 재생</li></ul></div></div>
+            <ul class="check-list"><li>클릭 입력만으로는 공격 승인 여부를 알 수 없어 Host 승인 순번에 맞춰 모션 재생</li><li>Animator 전체 배속 대신 상체 공격 속도만 조절해 하체 이동 유지</li><li>프라이팬은 0.767초 클립을 재사용 대기 0.35초에 맞춰 약 2.19배속 설정, 방망이는 1배속 유지</li></ul>
+            <ul class="verification bullet-list"><li><strong>Host·Client 2인 확인:</strong> 원격 공격 표시, 거부된 공격 미재생, 하체 이동 유지, 피격 모션 우선 전환</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="improvement container" id="improvement" aria-labelledby="improvement-title">
+      <div class="section-heading"><h2 id="improvement-title">참가자 퇴장 시 전체 입력 정지 해결</h2></div>
+      <div class="issue-layout">
+        <div class="comparison" aria-labelledby="comparison-title">
+          <div class="comparison-header"><h3 id="comparison-title">참가자 1명이 퇴장하면</h3><div class="segmented" aria-label="수정 전후 비교"><button type="button" data-state="before" aria-pressed="false">수정 전</button><button class="selected" type="button" data-state="after" aria-pressed="true">수정 후</button></div></div>
+          <div class="session-diagram after" id="session-diagram"><div class="session-rule"><span class="rule-label">입력 해제 기준</span><strong id="input-rule">입력 권한이 있는 객체가, 자신이 켠 입력만 해제</strong></div><div class="peers"><div class="peer"><div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M9 32v-3c0-7 22-7 22 0v3"/></svg></div><span>Host</span><small class="peer-state">입력 유지</small></div><div class="peer"><div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M9 32v-3c0-7 22-7 22 0v3"/></svg></div><span>Client 1</span><small class="peer-state">입력 유지</small></div><div class="peer"><div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M9 32v-3c0-7 22-7 22 0v3"/></svg></div><span>Client 2</span><small class="peer-state">입력 유지</small></div><div class="peer"><div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M9 32v-3c0-7 22-7 22 0v3"/></svg></div><span>Client 3</span><small class="peer-state">입력 유지</small></div><div class="peer departed"><div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="6"/><path d="M9 32v-3c0-7 22-7 22 0v3"/></svg><span class="departure-mark">×</span></div><span>Client 4</span><small>퇴장</small></div></div><p class="comparison-result" id="comparison-result" aria-live="polite">남은 참가자들의 이동·시점 입력 유지</p></div>
+        </div>
+        <div class="issue-description"><dl class="reason-list"><div><dt>문제</dt><dd>5인 플레이에서 비호스트 1명 퇴장 시 남은 4명의 이동·시점 입력 정지</dd></div><div><dt>원인</dt><dd>제거되는 원격 아바타가 로컬 플레이어의 공용 입력 액션까지 비활성화</dd></div><div><dt>선택 이유</dt><dd>아바타별 액션 사본은 연결 코드 증가로 보류. <code>OnEnable</code>에서는 입력 권한을 확인할 수 없어 네트워크 객체의 수명주기로 이동</dd></div><div><dt>내 수정</dt><dd><code>Spawned / Despawned</code>에서 입력 권한을 확인하고, <code>actionsEnabled</code>로 자신이 켠 입력만 해제</dd></div></dl><ul class="collaboration-note bullet-list"><li>팀원의 재현·원인 분석을 바탕으로 Player 코드 수정</li></ul></div>
+      </div>
+      <div class="result-band"><strong>5인 재검증: 비호스트 1명 퇴장 후 남은 4명 모두 이동·시점 입력 유지</strong><span>빌드 4개 + 에디터 1개</span></div>
+    </section>
+
+    <section class="sound-section container" aria-labelledby="sound-title">
+      <div class="section-heading"><h2 id="sound-title">3D 효과음의 반복 객체 생성·파괴 제거</h2></div>
+      <div class="sound-layout">
+        <div class="sound-visual"><div class="sound-before"><span class="scope-label">이전</span><strong>재생할 때마다 생성·파괴</strong><div class="sound-sequence"><span>임시 소스 생성</span><span class="connector-line" aria-hidden="true"></span><span>재생</span><span class="connector-line" aria-hidden="true"></span><span>객체 제거</span></div></div><div class="sound-after"><span class="scope-label">변경</span><strong>준비된 소스를 꺼내서 재사용</strong><div class="pool" aria-label="AudioSource 풀"><span class="pool-source active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8"/></svg>재생 중</span><span class="pool-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8"/></svg>대기</span><span class="pool-source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zM16 8a6 6 0 0 1 0 8"/></svg>대기</span><span class="pool-more" aria-hidden="true">···</span></div><ul class="bullet-list sound-rules"><li>빈 소스 우선 사용</li><li>모두 사용 중이면 가장 오래된 소스 회수</li></ul></div></div>
+        <div class="sound-detail"><ul class="bullet-list sound-changes"><li><strong>풀 구성:</strong> <code>SoundManager.Play3D</code>에 초기 AudioSource 16개 적용. 5인 발소리 중첩 10개, 기타 효과음 약 5개와 여유분 고려</li><li><strong>고갈 정책:</strong> 새 소리 무시의 재생 누락과 풀 확장의 자원 증가를 비교해, 가장 오래된 소스를 중단하고 재사용</li><li><strong>음량·씬 관리:</strong> 2D·3D 효과음을 SFX 믹서에 연결하고 SoundManager 하위의 참가자별 씬에서 관리</li></ul><ul class="verification bullet-list"><li>테스트 씬의 3D 연속 재생에서 추가 객체 생성·파괴 없이 소스 재사용 확인</li><li>2D·3D 효과음의 SFX 음소거 적용 확인</li></ul></div>
+      </div>
+    </section>
+
+    <section class="evidence-section" aria-labelledby="evidence-title"><div class="container evidence-inner"><h2 id="evidence-title">협업과 구현 기록</h2><div class="evidence-copy"><ul class="bullet-list"><li><strong>담당 작업:</strong> Player·Sound 세부 로직, Unity 연결, 실제 플레이 확인</li><li><strong>AI 활용:</strong> 기본 구조 학습과 코드 검토</li></ul><details><summary>구현·검증 기록 보기</summary><div class="evidence-links"><a href="https://ssafy.atlassian.net/browse/S15P21E101-64" target="_blank" rel="noopener">네트워크 입력 구현</a><a href="https://ssafy.atlassian.net/browse/S15P21E101-414" target="_blank" rel="noopener">공격 모션 · 2인 실기</a><a href="https://ssafy.atlassian.net/browse/S15P21E101-306" target="_blank" rel="noopener">입력 수명주기 · 5인 실기</a><a href="https://ssafy.atlassian.net/browse/S15P21E101-389" target="_blank" rel="noopener">Sound 풀링 · 실기</a></div><ul class="record-note bullet-list"><li>프로젝트 당시 구현·검증 기록</li><li>일부 원문은 접근 권한 필요</li></ul></details></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>황성현</strong><span>Player & Sound · GetOut</span></div><div class="footer-actions"><a href="index.html#projects" target="_blank" rel="noopener">전체 포트폴리오</a><a href="melly.html">다음 프로젝트 · Melly</a><a href="Hwang_Seonghyeon_Web_Portfolio.pdf" target="_blank" rel="noopener">통합 PDF</a><a class="button" href="GetOut_Portfolio.pdf" target="_blank" rel="noopener">PDF 2쪽 보기</a></div></div></footer>
+  <dialog class="lightbox" id="lightbox" aria-label="프로젝트 이미지 확대"><button class="lightbox-close" type="button">닫기 <span aria-hidden="true">×</span></button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+</body>
+</html>

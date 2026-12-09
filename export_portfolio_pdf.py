@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine the seven HTML portfolio pages into one searchable, bookmarked PDF."""
+"""Combine the portfolio pages and the approved GetOut PDF with bookmarks."""
 import io
 import http.server
 from pathlib import Path
@@ -10,6 +10,7 @@ from pypdf import PdfReader, PdfWriter
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "Hwang_Seonghyeon_Web_Portfolio.pdf"
+GETOUT_PDF = DOCS / "GetOut_Portfolio.pdf"
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
     ("index.html", "소개 · 프로젝트 목록"),
@@ -120,6 +121,11 @@ def main():
     for name, _ in PAGES:
         if not (DOCS / name).is_file():
             raise FileNotFoundError(name)
+    if not GETOUT_PDF.is_file():
+        raise FileNotFoundError("Run python scripts/render_getout_pdf.py before exporting the portfolio")
+    getout = PdfReader(str(GETOUT_PDF))
+    if len(getout.pages) != 2:
+        raise RuntimeError("The approved GetOut PDF must have exactly two pages")
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
     runner = threading.Thread(target=srv.serve_forever, daemon=True)
     runner.start()
@@ -132,6 +138,11 @@ def main():
             context = browser.new_context(viewport={"width":1100,"height":850}, device_scale_factor=1)
             tab = context.new_page()
             for name, title in PAGES:
+                if name == "getout.html":
+                    bookmarks.append((title, len(writer.pages), len(getout.pages)))
+                    writer.append(getout, import_outline=False)
+                    print(f"{name}: {len(getout.pages)} pages (approved print layout)")
+                    continue
                 tab.goto(origin + name, wait_until="networkidle", timeout=60000)
                 # PDF links point to the published website instead of localhost.
                 tab.evaluate("""([base, filename]) => {
