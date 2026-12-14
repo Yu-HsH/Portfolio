@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tingle 포트폴리오 · 양방향 매칭 규칙 검증, 100문항 개인 분석의 Python 이식, 근거 기반 설명 생성.">
+  <title>Tingle · 황성현 포트폴리오</title>
+  <link rel="canonical" href="https://yu-hsh.github.io/Portfolio/tingle.html">
+  <meta name="theme-color" content="#164b3b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tingle.css">
+  <link rel="stylesheet" href="project-backgrounds.css">
+</head>
+<body class="project-page project-tingle">
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="index.html#projects">황성현 <span>개발 포트폴리오</span></a>
+      <nav class="header-nav" aria-label="페이지 메뉴">
+        <a href="#parity">설문 점수 검증</a><a href="#matching">매칭 규칙</a><a href="#explanation">설명 생성</a>
+        <a class="button button-small pdf-download" href="Tingle_Portfolio.pdf" download>PDF 다운로드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container hero" aria-labelledby="project-name">
+      <div class="hero-copy">
+        <p class="eyebrow">AI 서버 · 계산 규칙 검증 · IoT 연동</p>
+        <h1 id="project-name">Tingle</h1>
+        <p class="hero-headline">설문 기반 성향 매칭 서비스</p>
+        <p class="hero-description">100문항 응답으로 나와 상대의 성향·선호를 분석하고, 앱과 키링으로 만남을 연결하는 팀 프로젝트.</p>
+        <dl class="project-facts">
+          <div><dt>기간</dt><dd>2026.10–11</dd></div>
+          <div><dt>팀</dt><dd>6명</dd></div>
+          <div><dt>기술</dt><dd>Python · FastAPI · GMS</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-media">
+        <img src="assets/tingle-keyring.jpg" alt="기판과 배터리가 연결된 Tingle 키링 시제품 두 대" width="1056" height="720">
+        <figcaption>키링 제작·펌웨어는 IoT 파트 담당</figcaption>
+      </figure>
+    </section>
+
+    <section class="container ownership" aria-labelledby="role-title">
+      <h2 id="role-title">내가 맡은 부분</h2>
+      <div class="role-grid">
+        <article>
+          <h3>설문 분석 서버</h3>
+          <ul class="bullet-list"><li>웹 시제품의 설문 분석 로직을 서버로 이식</li><li>웹과 서버의 점수를 항목별로 검증</li></ul>
+        </article>
+        <article>
+          <h3>매칭 규칙·검산 기준</h3>
+          <ul class="bullet-list"><li>양방향 점수·입력 상태·경계 사례 정리</li><li>BE·IoT가 비교할 입력과 기대값 공유</li></ul>
+        </article>
+        <article>
+          <h3>설명 생성 서버</h3>
+          <ul class="bullet-list"><li>승인된 근거 안에서 설명 생성</li><li>근거 검사·실패 시 규칙 문장 반환</li></ul>
+        </article>
+      </div>
+      <p class="ownership-note">팀이 함께 설계한 매칭 알고리즘을 바탕으로 계산 규칙을 정리하고 서버 이식과 검증을 맡았습니다.</p>
+    </section>
+
+    <section class="container parity-section" id="parity" aria-labelledby="parity-title">
+      <div class="section-heading">
+        <p class="eyebrow">01 · 설문 분석</p>
+        <h2 id="parity-title">설문 분석 이식 및 점수 검증</h2>
+        <ul class="bullet-list parity-intro">
+          <li>웹에서 쓰던 JavaScript 설문 분석 코드를 Python으로 이식</li>
+          <li>점수와 순위가 달라지지 않도록 덧셈 순서·반올림 방식·동점 처리 기준 통일</li>
+        </ul>
+      </div>
+      <div class="example-grid" id="contact">
+        <div class="questions">
+          <h3>연락 빈도 설문 <span class="meta">가상 응답 예시</span></h3>
+          <div class="question">
+            <p class="who">내가 바라는 연락 빈도 <span>Q69</span></p>
+            <p>나는 특별한 일이 없는 날 상대가 얼마나 자주 연락하면 좋나요?</p>
+            <strong>틈날 때마다 (4단계)</strong>
+            <p class="tolerance">한 단계 차이까지 허용 <b>(3~5단계)</b></p>
+          </div>
+          <div class="question">
+            <p class="who">상대가 직접 고른 연락 빈도 <span>Q34</span></p>
+            <p>특별한 일이 없는 날, 나는 연인과 얼마나 자주 연락하고 싶나요?</p>
+            <strong id="selected-frequency">하루 한 번 (2단계)</strong>
+          </div>
+        </div>
+        <div class="fit-example">
+          <h3>연락 빈도 항목의 선호 충족도 <span class="meta">0~1</span></h3>
+          <fieldset class="answers">
+            <legend class="sr-only">상대의 답변을 선택하면 점수와 계산 근거가 바뀝니다.</legend>
+            <div class="answer-heading" aria-hidden="true"><span>상대의 답변 선택</span><span>웹 (JavaScript)</span><span>서버 (Python)</span></div>
+              <label class="answer-row">
+                <span class="option-text"><input type="radio" name="frequency" value="1"><span>매일이 아니어도 괜찮아요 <span class="level">(1)</span></span></span>
+                <span class="web-value">0.00</span><span class="server-value">0.00</span>
+              </label>
+              <label class="answer-row">
+                <span class="option-text"><input type="radio" name="frequency" value="2" checked><span>하루 한 번 <span class="level">(2)</span></span></span>
+                <span class="web-value">0.50</span><span class="server-value">0.50</span>
+              </label>
+              <label class="answer-row">
+                <span class="option-text"><input type="radio" name="frequency" value="3"><span>하루 몇 번 <span class="level">(3)</span></span></span>
+                <span class="web-value">1.00</span><span class="server-value">1.00</span>
+              </label>
+              <label class="answer-row">
+                <span class="option-text"><input type="radio" name="frequency" value="4"><span>틈날 때마다 <span class="level">(4)</span></span></span>
+                <span class="web-value">1.00</span><span class="server-value">1.00</span>
+              </label>
+              <label class="answer-row">
+                <span class="option-text"><input type="radio" name="frequency" value="5"><span>거의 실시간 <span class="level">(5)</span></span></span>
+                <span class="web-value">1.00</span><span class="server-value">1.00</span>
+              </label>
+          </fieldset>
+          <div class="equation" role="status" aria-atomic="true" id="fit-explanation">허용 범위보다 한 단계 낮음 · <b>웹과 서버 모두 0.50</b></div>
+          <details class="calculation">
+            <summary>점수 계산식</summary>
+            <p>이 예시에서는 허용 범위(3~5단계)보다 한 단계 낮아질 때마다 1점에서 0.5점씩 차감합니다.</p>
+            <b id="formula">1 − 0.5 × 1 = 0.50</b>
+          </details>
+        </div>
+      </div>
+      <dl class="check-result">
+        <div><dt>검증 방법</dt><dd>웹과 서버에 같은 입력을 넣고 성향 점수·유형별 적합도 등을 자동 비교</dd></div>
+        <div><dt>검증 결과</dt><dd>테스트 5,987건에서 비교한 <strong>수치 367,518개 모두 일치</strong></dd></div>
+      </dl>
+      <div class="validation-grid">
+          <details class="count-details">
+            <summary>검증 항목별 비교 내역</summary>
+            <table class="count-table">
+              <thead><tr><th scope="col">검증 대상</th><th scope="col">입력 사례</th><th scope="col">비교한 수치</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">100문항 설문 응답</th><td>147세트</td><td>360,503개</td></tr>
+                <tr><th scope="row">유형 분류 경계값</th><td>8건</td><td>3,754개</td></tr>
+                <tr><th scope="row">선호 충족도 조합</th><td>5,832건</td><td>3,261개</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">합계</th><td>5,987건</td><td>367,518개</td></tr></tfoot>
+            </table>
+            <p>검증한 수치의 최대 절대오차는 0.0입니다. 점수와 문항 번호 등 같은 위치의 숫자끼리 비교했고, 값이 없는 항목은 집계에서 제외했습니다.</p>
+          </details>
+          <details class="implementation">
+            <summary>Python에 적용한 계산 규칙</summary>
+            <dl class="implementation-list">
+              <div><dt>덧셈</dt><dd>웹과 같은 순서로 하나씩 합산</dd></div>
+              <div><dt>반올림</dt><dd>0 이상인 점수에 <code>floor(x + 0.5)</code> 적용</dd></div>
+              <div><dt>동점 처리</dt><dd>거리가 같으면 유형 이름순으로 정렬</dd></div>
+            </dl>
+          </details>
+      </div>
+    </section>
+
+    <section class="feature-section" id="matching" aria-labelledby="matching-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 · 양방향 매칭</p>
+          <h2 id="matching-title">서로의 선호와 응답 정보를 확인해 매칭 판정</h2>
+          <p class="matching-intro">연락 빈도 등 여러 항목을 종합해, 서로의 선호에 얼마나 맞는지 두 방향으로 확인합니다.</p>
+        </div>
+        <div class="case-layout">
+          <div class="matching-demo" aria-label="기록된 매칭 검증 사례">
+            <div class="demo-heading"><h3>여러 항목을 반영한 매칭 검증 사례</h3><span class="meta">100점 기준</span></div>
+            <div class="case-selector" role="group" aria-label="검증 사례 선택">
+              <button type="button" data-case="unbalanced" aria-pressed="true">한쪽 점수 부족</button>
+              <button type="button" data-case="normal" aria-pressed="false">정상</button>
+              <button type="button" data-case="unknown" aria-pressed="false">응답 정보 부족</button>
+            </div>
+            <div class="case-display" aria-live="polite" aria-atomic="true">
+              <div class="score-row"><div class="score-label"><span>내 선호에 상대의 답변이 맞는 정도</span><strong id="score-a">33.33</strong></div><div class="score-track"><span id="score-a-bar" class="score-fill low" style="width:33.3333333333%"></span></div></div>
+              <div class="score-row"><div class="score-label"><span>상대의 선호에 내 답변이 맞는 정도</span><strong id="score-b">100</strong></div><div class="score-track"><span id="score-b-bar" class="score-fill" style="width:100%"></span></div></div>
+              <div class="score-summary"><div><span class="meta">조화평균 · 2ab ÷ (a + b)</span><strong id="harmonic-score">약 50</strong></div><div><span class="meta">최종 판정</span><strong id="match-status" class="status rejected">미매칭</strong></div></div>
+              <p class="case-reason" id="case-reason">한 방향이 50점 미만이므로, 조화평균이 약 50이어도 매칭하지 않음.</p>
+            </div>
+          </div>
+          <div class="case-copy">
+            <dl class="reason-list">
+              <div><dt>판정 기준</dt><dd><ul class="bullet-list"><li>각 방향 점수 50점 이상</li><li>각 방향 정보 충분도 70% 이상</li><li>필수 조건에 위반·판단 불가 항목이 없어야 함</li><li>조화평균으로 양방향 점수 요약</li></ul></dd></div>
+              <div><dt>입력 처리</dt><dd><ul class="bullet-list"><li>‘상관없음’은 평가 대상에서 제외</li><li>필요한 실제 응답이 없으면 정보 충분도에 반영</li></ul></dd></div>
+              <div><dt>내 담당</dt><dd><ul class="bullet-list"><li>입력 상태·버전·경계 사례를 계약으로 정리</li><li>서버·기기가 같은 기대값을 비교하도록 검산 기준 공유</li></ul></dd></div>
+            </dl>
+            <div class="result-band"><strong>PC 고정 사례 37개 비교</strong><p>기존 26개와 추가 경계 11개로 정상·점수 부족·정보 부족·버전 불일치 판정 확인.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explanation-section" id="explanation" aria-labelledby="explanation-title">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">03 · 근거 기반 설명</p><h2 id="explanation-title">매칭 이유를 설명하는 AI 서버 구현</h2></div>
+        <div class="explanation-layout">
+          <div class="screen-pair">
+            <figure><img src="assets/tingle-reason.jpg" alt="앱의 우리가 만난 이유 화면 · 연락 빈도, 만나는 주기, 데이트 계획에 대한 공통 응답을 설명" width="877" height="544" loading="lazy"><figcaption>매칭 이유</figcaption></figure>
+            <figure><img src="assets/tingle-question.jpg" alt="앱의 대화 질문 화면 · 선호하는 대화 주제와 대화 방식에 관한 세 가지 질문" width="879" height="565" loading="lazy"><figcaption>대화 질문</figcaption></figure>
+          </div>
+          <div class="explanation-copy">
+            <p class="scope-label">설명 생성 서버 담당 · 화면은 팀 앱 예시</p>
+            <dl class="reason-list">
+              <div><dt>역할 분리</dt><dd>매칭 여부는 규칙으로 판정하고 AI는 설명 문장만 생성</dd></div>
+              <div><dt>근거 확인</dt><dd>AI가 사용한 근거 ID와 설명 문장이 허용 범위에 있는지 검사</dd></div>
+              <div><dt>예외 처리</dt><dd>시간 초과·모델 오류·검사 실패 시 규칙 기반 설명으로 대체</dd></div>
+              <div><dt>권한 확인</dt><dd>생성 대기 중 권한이 바뀌면 후속 호출 중단</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="demo-layout">
+        <div><h2 id="demo-title">기기 시연</h2><ul class="bullet-list"><li>팀에서 제작한 키링 동작 영상</li><li>키링 제작·펌웨어는 IoT 파트 담당</li><li>저는 계산 계약·검산 기준·연동 규격 담당</li></ul></div>
+        <figure class="video-figure"><video controls playsinline preload="metadata" poster="assets/tingle-keyring.jpg" aria-label="Tingle 키링 동작 시연"><source src="assets/tingle-demo-web.mp4" type="video/mp4">이 브라우저에서는 영상을 재생할 수 없습니다. <a href="https://yu-hsh.github.io/Portfolio/assets/tingle-demo-web.mp4">시연 영상 열기</a></video></figure>
+      </div>
+    </section>
+
+    <section class="evidence-section">
+      <div class="container">
+        <p class="record-note">2026.10–11 프로젝트 기록 · PC 매칭 사례 37개 검증 · 개인 분석 모듈의 pytest 115개 통과</p>
+        <details><summary>코드와 검증 기록</summary><div class="source-grid">
+          <div><h3>구현</h3><ul class="source-list">
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/reference/survey-20261021/mockup/dist/engine100.mjs">매칭 점수·조화평균·허용 조건</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/personal_analysis/core.py">Python 개인 분석 코어</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/scripts/check_personal_parity.py">웹과 서버의 결과 비교 스크립트</a></li>
+            <li><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/match_explanation/service.py">설명 생성·실패 처리</a> · <a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/match_explanation/grounding.py">근거 검사</a></li>
+          </ul></div>
+          <div><h3>담당·검증 이력</h3><ul class="source-list">
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-36">매칭 계약과 담당 범위 · #36</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-147">PC 고정 사례 37개 · #147</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-142">Python 이식·오차 대조·115 PASS · #142</a></li>
+            <li><a href="https://ssafy.atlassian.net/browse/S15P31E106-144">설명 생성 서버 · #144</a> · <a href="https://ssafy.atlassian.net/browse/S15P31E106-145">후속 계약 검증 · #145</a></li>
+          </ul></div>
+        </div></details>
+      </div>
+    </section>
+  </main>
+  <footer class="container page-footer"><span>황성현 · Tingle</span><a href="index.html#projects">전체 포트폴리오</a><a href="wiki.html">다음 프로젝트 · Wiki Race</a><a href="Hwang_Seonghyeon_Web_Portfolio.pdf" target="_blank" rel="noopener">통합 PDF</a><a class="pdf-download" href="Tingle_Portfolio.pdf" download>Tingle PDF 다운로드</a></footer>
+  <script src="tingle.js"></script>
+</body>
+</html>

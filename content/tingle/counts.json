@@ -1,0 +1,70 @@
+{
+  "comparisonCounts": {
+    "cases": 360503,
+    "profiles": 3754,
+    "wishCases": 3261
+  },
+  "fullAnswerDetails": {
+    "profile": 3561,
+    "classification": 61862,
+    "readings": 1305,
+    "gaps": 624,
+    "references": 293151
+  },
+  "exampleFullAnswerCase": {
+    "name": "prototype-STILLWAVE",
+    "count": 2836,
+    "details": {
+      "profile": 27,
+      "classification": 444,
+      "readings": 9,
+      "gaps": 0,
+      "references": 2356
+    }
+  },
+  "exampleContact": [
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": 1,
+      "tolerance": "some",
+      "result": 0
+    },
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": 2,
+      "tolerance": "some",
+      "result": 0.5
+    },
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": 3,
+      "tolerance": "some",
+      "result": 1
+    },
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": 4,
+      "tolerance": "some",
+      "result": 1
+    },
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": 5,
+      "tolerance": "some",
+      "result": 1
+    },
+    {
+      "id": 69,
+      "wish": 4,
+      "actual": null,
+      "tolerance": "some",
+      "result": null
+    }
+  ],
+  "sourceHashesMatch": true
+}

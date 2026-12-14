@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Combine the portfolio pages and the approved GetOut PDF with bookmarks."""
+"""Combine portfolio pages with the approved Tingle and GetOut print layouts."""
+import argparse
 import io
 import http.server
 from pathlib import Path
 import threading
-from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "Hwang_Seonghyeon_Web_Portfolio.pdf"
-GETOUT_PDF = DOCS / "GetOut_Portfolio.pdf"
+APPROVED_PDFS = {
+    "tingle.html": DOCS / "Tingle_Portfolio.pdf",
+    "getout.html": DOCS / "GetOut_Portfolio.pdf",
+}
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
     ("index.html", "소개 · 프로젝트 목록"),
@@ -44,10 +47,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def _pdf_links(reader):
+def _pdf_links(reader, pages=None):
     """Collect active link targets to make sure optimization does not strip them."""
     urls = set()
-    for page in reader.pages:
+    for page in reader.pages if pages is None else pages:
         for ref in page.get("/Annots", []) or []:
             try:
                 annot = ref.get_object()
@@ -117,15 +120,107 @@ def _optimize_for_upload(path):
     raise RuntimeError("No image-only compression setting met the PDF size and quality checks")
 
 
-def main():
+def _approved_readers():
+    readers = {}
+    for name, path in APPROVED_PDFS.items():
+        if not path.is_file():
+            project = name.removesuffix(".html")
+            raise FileNotFoundError(
+                f"Run python scripts/render_{project}_pdf.py before exporting the portfolio"
+            )
+        reader = PdfReader(str(path))
+        if len(reader.pages) != 2:
+            raise RuntimeError(f"The approved {path.stem} PDF must have exactly two pages")
+        readers[name] = reader
+    return readers
+
+
+def _save_portfolio(writer, bookmarks, expected_text=None, expected_links=None):
+    for title, start, _ in bookmarks:
+        writer.add_outline_item(title, start)
+    writer.add_metadata({
+        "/Title": "황성현 개발자 포트폴리오 - 게임 · 웹 · IoT",
+        "/Author": "황성현",
+        "/Subject": "웹 포트폴리오 7개 화면 통합",
+    })
+    # Validate a temporary file before replacing the existing downloadable PDF.
+    candidate = OUTPUT.with_name(OUTPUT.stem + ".pending.pdf")
+    try:
+        with candidate.open("wb") as stream:
+            writer.write(stream)
+        result = PdfReader(str(candidate))
+        if len(result.pages) != sum(c for _, _, c in bookmarks):
+            raise RuntimeError("PDF page count is incomplete")
+        if len(result.outline) != len(PAGES):
+            raise RuntimeError("PDF section bookmarks are incomplete")
+        actual_bookmarks = [
+            (str(item["/Title"]), result.get_destination_page_number(item))
+            for item in result.outline
+        ]
+        if actual_bookmarks != [(title, start) for title, start, _ in bookmarks]:
+            raise RuntimeError("PDF bookmark destinations do not match section boundaries")
+        if expected_text is not None:
+            actual_text = [page.extract_text() or "" for page in result.pages]
+            if actual_text != expected_text:
+                raise RuntimeError("Replacing approved sections changed retained page text")
+        if expected_links is not None and not expected_links.issubset(_pdf_links(result)):
+            raise RuntimeError("Replacing approved sections removed required hyperlinks")
+        if candidate.stat().st_size < 25000:
+            raise RuntimeError("PDF is unexpectedly small")
+        _optimize_for_upload(candidate)
+        candidate.replace(OUTPUT)
+    finally:
+        candidate.unlink(missing_ok=True)
+    final = PdfReader(str(OUTPUT))
+    print(f"Created {OUTPUT}: {len(final.pages)} pages, {OUTPUT.stat().st_size:,} bytes")
+
+
+def replace_approved_sections(approved):
+    """Replace bookmarked approved sections without re-rendering other projects."""
+    if not OUTPUT.is_file():
+        raise FileNotFoundError("A previously exported combined PDF is required")
+    original = PdfReader(io.BytesIO(OUTPUT.read_bytes()))
+    outline = original.outline
+    if len(outline) != len(PAGES) or any(isinstance(item, list) for item in outline):
+        raise RuntimeError("Expected one top-level bookmark for each portfolio section")
+    expected_titles = [title for _, title in PAGES]
+    if [str(item["/Title"]) for item in outline] != expected_titles:
+        raise RuntimeError("The existing PDF section order does not match the portfolio")
+    starts = [original.get_destination_page_number(item) for item in outline]
+    if starts[0] != 0 or any(a >= b for a, b in zip(starts, starts[1:])):
+        raise RuntimeError("Existing PDF section boundaries are invalid")
+    if any(start < 0 or start >= len(original.pages) for start in starts):
+        raise RuntimeError("An existing section bookmark points outside the PDF")
+    ends = starts[1:] + [len(original.pages)]
+    writer = PdfWriter()
+    bookmarks = []
+    expected_text = []
+    expected_links = set()
+    for (name, title), start, end in zip(PAGES, starts, ends):
+        if name in approved:
+            reader = approved[name]
+            pages = list(reader.pages)
+            bookmarks.append((title, len(writer.pages), len(pages)))
+            writer.append(reader, import_outline=False)
+            mode = "approved print layout"
+        else:
+            reader = original
+            pages = list(original.pages[start:end])
+            bookmarks.append((title, len(writer.pages), len(pages)))
+            writer.append(original, pages=(start, end), import_outline=False)
+            mode = "retained existing pages"
+        expected_text.extend(page.extract_text() or "" for page in pages)
+        expected_links.update(_pdf_links(reader, pages))
+        print(f"{name}: {len(pages)} pages ({mode})")
+    _save_portfolio(writer, bookmarks, expected_text, expected_links)
+
+
+def render_all_pages(approved):
+    from playwright.sync_api import sync_playwright
+
     for name, _ in PAGES:
         if not (DOCS / name).is_file():
             raise FileNotFoundError(name)
-    if not GETOUT_PDF.is_file():
-        raise FileNotFoundError("Run python scripts/render_getout_pdf.py before exporting the portfolio")
-    getout = PdfReader(str(GETOUT_PDF))
-    if len(getout.pages) != 2:
-        raise RuntimeError("The approved GetOut PDF must have exactly two pages")
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
     runner = threading.Thread(target=srv.serve_forever, daemon=True)
     runner.start()
@@ -138,10 +233,11 @@ def main():
             context = browser.new_context(viewport={"width":1100,"height":850}, device_scale_factor=1)
             tab = context.new_page()
             for name, title in PAGES:
-                if name == "getout.html":
-                    bookmarks.append((title, len(writer.pages), len(getout.pages)))
-                    writer.append(getout, import_outline=False)
-                    print(f"{name}: {len(getout.pages)} pages (approved print layout)")
+                if name in approved:
+                    reader = approved[name]
+                    bookmarks.append((title, len(writer.pages), len(reader.pages)))
+                    writer.append(reader, import_outline=False)
+                    print(f"{name}: {len(reader.pages)} pages (approved print layout)")
                     continue
                 tab.goto(origin + name, wait_until="networkidle", timeout=60000)
                 # PDF links point to the published website instead of localhost.
@@ -186,23 +282,21 @@ def main():
     finally:
         srv.shutdown()
         srv.server_close()
-    for title, start, count in bookmarks:
-        writer.add_outline_item(title, start)
-    writer.add_metadata({
-        "/Title": "황성현 개발자 포트폴리오 - 게임 · 웹 · IoT",
-        "/Author": "황성현",
-        "/Subject": "웹 포트폴리오 7개 화면 통합",
-    })
-    with OUTPUT.open("wb") as stream:
-        writer.write(stream)
-    result=PdfReader(str(OUTPUT))
-    if len(result.pages)!=sum(c for _,_,c in bookmarks) or len(result.outline)!=7:
-        raise RuntimeError("PDF is incomplete")
-    if OUTPUT.stat().st_size < 25000:
-        raise RuntimeError("PDF is unexpectedly small")
-    _optimize_for_upload(OUTPUT)
-    final = PdfReader(str(OUTPUT))
-    print(f"Created {OUTPUT}: {len(final.pages)} pages, {OUTPUT.stat().st_size:,} bytes")
+    _save_portfolio(writer, bookmarks)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--replace-approved-sections", action="store_true",
+        help="Update only Tingle and GetOut in the existing combined PDF; preserve other pages",
+    )
+    args = parser.parse_args()
+    approved = _approved_readers()
+    if args.replace_approved_sections:
+        replace_approved_sections(approved)
+    else:
+        render_all_pages(approved)
 
 if __name__ == "__main__":
     main()

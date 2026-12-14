@@ -5,7 +5,10 @@ on:
     paths:
       - "docs/**"
       - "content/getout/**"
+      - "content/tingle/**"
+      - "build_site.py"
       - "scripts/render_getout_pdf.py"
+      - "scripts/render_tingle_pdf.py"
       - "export_portfolio_pdf.py"
       - ".github/workflows/build-portfolio-pdf.yml"
   workflow_dispatch:
@@ -29,15 +32,19 @@ jobs:
           python -m playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
-      - name: Render the approved GetOut print layout
-        run: python scripts/render_getout_pdf.py
+      - name: Build canonical portfolio HTML
+        run: python build_site.py
+      - name: Render the approved Tingle and GetOut print layouts
+        run: |
+          python scripts/render_tingle_pdf.py
+          python scripts/render_getout_pdf.py
       - name: Combine HTML pages into a PDF
         run: python export_portfolio_pdf.py
       - name: Commit the generated PDF to the Pages folder
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/GetOut_Portfolio.pdf docs/Hwang_Seonghyeon_Web_Portfolio.pdf
+          git add docs/*.html docs/Tingle_Portfolio.pdf docs/GetOut_Portfolio.pdf docs/Hwang_Seonghyeon_Web_Portfolio.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Publish combined web portfolio PDF"
             git push origin HEAD:main

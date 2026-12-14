@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>Tingle — 황성현 포트폴리오</title><link rel="stylesheet" href="print.css"></head>
+<body><main>
+  <article class="sheet">
+    <header class="page-top"><span class="identity">황성현 · 개발 포트폴리오</span><span>Tingle</span></header>
+    <div class="project-heading"><h1>Tingle</h1><p class="project-facts">2026.10–11 · 6명<br>Python · FastAPI · GMS</p></div>
+    <p class="lead">설문 기반 성향 매칭 서비스</p>
+    <div class="intro-layout">
+      <div>
+        <p>100문항 응답으로 성향·선호를 분석하고,<br>앱과 키링으로 만남을 연결하는 팀 프로젝트.</p>
+        <p class="scope">AI 서버 · 계산 규칙 검증 · IoT 연동 담당</p>
+        <ul class="compact-list"><li>웹의 설문 분석을 Python으로 이식·검증</li><li>양방향 매칭 규칙과 경계 사례 정리</li><li>근거 기반 설명 생성 서버 구현</li></ul>
+      </div>
+      <figure class="keyring"><img src="../../docs/assets/tingle-keyring.jpg" alt="Tingle 키링 시제품"><figcaption>키링 제작·펌웨어는 IoT 파트 담당</figcaption></figure>
+    </div>
+    <p class="ownership-note">매칭 알고리즘은 팀이 함께 설계했습니다. 저는 계산 규칙을 정리하고 서버 이식과 검증을 맡았습니다.</p>
+
+    <section class="parity-section">
+      <h2><span class="section-number">01</span> 설문 분석 이식 및 점수 검증</h2>
+      <dl class="rule-list work-list">
+        <div><dt>내 담당</dt><dd>웹에서 쓰던 JavaScript 설문 분석 코드를 Python으로 이식</dd></div>
+        <div><dt>해결 과제</dt><dd>같은 응답에 대해 웹과 서버의 점수·유형 순위 유지</dd></div>
+        <div><dt>적용 방법</dt><dd>언어별 계산 차이를 줄이기 위해 덧셈 순서·반올림·동점 처리 기준 통일</dd></div>
+      </dl>
+      <div class="survey-box">
+        <div class="visual-heading"><strong>연락 빈도에 따른 점수 변화</strong><span>가상 응답 예시</span></div>
+        <div class="survey-row"><strong>내게 한 질문</strong><div>평소 상대가 얼마나 자주 연락해 주면 좋나요?</div></div>
+        <div class="survey-row answer"><strong>내 답변</strong><div><b>틈날 때마다 (4단계)</b> · 한 단계 차이까지 허용 (3~5단계)</div></div>
+        <div class="survey-row"><strong>상대에게 한 질문</strong><div>평소 연인과 얼마나 자주 연락하고 싶나요?</div></div>
+      </div>
+      <table class="contact">
+        <caption>연락 빈도 항목의 선호 충족도 (0~1)</caption>
+        <thead><tr><th scope="col">상대의 답변</th><th scope="col">계산 근거</th><th scope="col">웹 (JavaScript)</th><th scope="col">서버 (Python)</th></tr></thead>
+        <tbody>
+          <tr><td>하루 한 번 (2단계)</td><td>허용 범위보다 한 단계 낮음</td><td>0.50</td><td>0.50</td></tr>
+          <tr><td>하루 몇 번 (3단계)</td><td>허용 범위 안에 해당</td><td>1.00</td><td>1.00</td></tr>
+        </tbody>
+      </table>
+      <dl class="check-result">
+        <div><dt>검증 방법</dt><dd>웹과 서버에 같은 입력을 넣고 성향 점수·유형별 적합도 등을 자동 비교</dd></div>
+        <div><dt>검증 결과</dt><dd>테스트 5,987건에서 비교한 <strong>수치 367,518개 모두 일치</strong></dd></div>
+      </dl>
+    </section>
+    <footer class="page-footer"><span class="footer-links"><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/personal_analysis/core.py">Python 코드</a><a href="https://ssafy.atlassian.net/browse/S15P31E106-142">이식 검증</a></span><span><a href="https://yu-hsh.github.io/Portfolio/assets/tingle-demo-web.mp4">기기 시연 영상</a></span><span>1 / 2</span></footer>
+  </article>
+
+  <article class="sheet">
+    <header class="page-top"><span class="identity">황성현 · 개발 포트폴리오</span><span>Tingle</span></header>
+    <section class="matching-section">
+      <h2><span class="section-number">02</span> 서로의 선호와 응답 정보를 확인해 매칭 판정</h2>
+      <p class="matching-intro">연락 빈도 등 여러 항목을 종합해, 서로의 선호에 얼마나 맞는지 두 방향으로 확인.</p>
+      <div class="matching-visual">
+        <div class="visual-heading"><strong>여러 항목을 반영한 매칭 검증 사례</strong><span>100점 기준</span></div>
+        <div class="score-pair">
+          <div><div class="score-label"><span>내 선호에 상대의 답변이 맞는 정도</span><strong>33.33</strong></div><div class="score-track"><span class="low" style="width:33.3333333333%"></span></div></div>
+          <div><div class="score-label"><span>상대의 선호에 내 답변이 맞는 정도</span><strong>100</strong></div><div class="score-track"><span style="width:100%"></span></div></div>
+        </div>
+        <div class="match-result"><span>조화평균 <strong>약 50</strong></span><strong class="rejected">미매칭</strong><span>한 방향이 50점 미만이므로 미허용</span></div>
+      </div>
+      <dl class="rule-list">
+        <div><dt>판정 기준</dt><dd>각 방향 점수 50점·정보 충분도 70% 이상.<br>필수 조건에 위반·판단 불가 항목이 없어야 허용.</dd></div>
+        <div><dt>입력 처리</dt><dd>‘상관없음’은 평가 대상에서 제외.<br>필요한 실제 응답이 없으면 정보 충분도에 반영.</dd></div>
+        <div><dt>내 담당</dt><dd>입력 상태·버전·경계 사례 정리.<br>서버와 기기에서 비교할 입력·기대값 공유.</dd></div>
+      </dl>
+      <table class="case-table"><caption>다른 PC 검증 사례</caption><thead><tr><th>사례</th><th>두 방향 점수</th><th>판정</th></tr></thead><tbody><tr><td>정상</td><td>100 / 100</td><td>매칭 허용</td></tr><tr><td>응답 정보 부족</td><td>계산 불가 / 100</td><td>미매칭</td></tr></tbody></table>
+      <div class="result"><strong>확인 결과</strong><p>PC 고정 사례 37개로 점수·정보 부족·버전 불일치 판정 확인.</p></div>
+    </section>
+    <section class="explanation-section">
+      <h2><span class="section-number">03</span> 매칭 이유를 설명하는 AI 서버 구현</h2>
+      <div class="screens">
+        <figure><img src="../../docs/assets/tingle-reason.jpg" alt="앱에서 보여 주는 매칭 이유"><figcaption>팀 앱 화면 · 매칭 이유</figcaption></figure>
+        <figure><img src="../../docs/assets/tingle-question.jpg" alt="대화 시작 질문 화면"><figcaption>팀 앱 화면 · 대화 시작 질문</figcaption></figure>
+      </div>
+      <dl class="rule-list work-list">
+        <div><dt>역할 분리</dt><dd>매칭 여부는 규칙으로 판정하고 AI는 설명 문장만 생성</dd></div>
+        <div><dt>근거 확인</dt><dd>AI가 사용한 근거 ID와 설명 문장이 허용 범위에 있는지 검사</dd></div>
+        <div><dt>예외 처리</dt><dd>시간 초과·모델 오류·검사 실패 시 규칙 기반 설명으로 대체</dd></div>
+      </dl>
+    </section>
+    <footer class="page-footer"><span class="footer-links"><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/reference/survey-20261021/mockup/dist/engine100.mjs">매칭 코드</a><a href="https://ssafy.atlassian.net/browse/S15P31E106-147">매칭 검증</a><a href="https://github.com/Yu-HsH/S15P31E106-archive/blob/2283d4810f04f36741ea9693079ca95f2fbef9a0/ai-server/app/match_explanation/service.py">설명 서버</a></span><span><a href="https://yu-hsh.github.io/Portfolio/tingle.html">웹 포트폴리오</a></span><span>2 / 2</span></footer>
+  </article>
+</main></body></html>
