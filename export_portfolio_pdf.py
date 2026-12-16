@@ -17,6 +17,7 @@ APPROVED_PDFS = {
     "wiki.html": (DOCS / "Wiki_Race_Portfolio.pdf", 3),
     "getout.html": (DOCS / "GetOut_Portfolio.pdf", 2),
     "melly.html": (DOCS / "Melly_Portfolio.pdf", 2),
+    "campus.html": (DOCS / "Campus_Portfolio.pdf", 1),
 }
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
@@ -256,6 +257,24 @@ def replace_approved_sections(approved):
 
 
 def render_all_pages(approved):
+    # Every current section has a reviewed A4 print layout. Combine those
+    # originals directly, keeping page text, hyperlinks and bookmarks intact.
+    if all(name in approved for name, _ in PAGES):
+        writer = PdfWriter()
+        bookmarks = []
+        expected_text = []
+        expected_links = set()
+        for name, title in PAGES:
+            reader = approved[name]
+            pages = list(reader.pages)
+            bookmarks.append((title, len(writer.pages), len(pages)))
+            expected_text.extend(page.extract_text() or "" for page in pages)
+            expected_links.update(_pdf_links(reader, pages))
+            writer.append(reader, import_outline=False)
+            print(f"{name}: {len(pages)} pages (approved print layout)")
+        _save_portfolio(writer, bookmarks, expected_text, expected_links)
+        return
+
     from playwright.sync_api import sync_playwright
 
     for name, _ in PAGES:

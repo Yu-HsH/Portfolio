@@ -65,13 +65,15 @@ def page(filename, title, body, active='projects'):
     body_class = f'project-page project-{project_slug}' if project_slug in {'tingle','wiki','getout','melly','campus'} else ''
     profile_style = ''
     profile_download = ''
+    profile_top_download = ''
     if filename in {'index.html', 'about.html', 'skills.html'}:
         body_class = 'profile-page'
         profile_style = '<link rel="stylesheet" href="profile.css">'
+        profile_top_download = f'<a class="header-pdf" href="{PDF}" target="_blank" rel="noopener noreferrer">통합 PDF</a>'
         profile_download = ext(SITE + ('/Skills.pdf' if filename == 'skills.html' else '/Introduction.pdf'), '스킬 PDF' if filename == 'skills.html' else '자기소개 PDF')
     html = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 황성현</title><meta name="description" content="황성현의 게임·웹·IoT 프로젝트와 기술, 구현·운영·검증 경험을 소개합니다."><meta name="theme-color" content="#1c5a43"><link rel="canonical" href="{SITE}/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="technologies.css"><link rel="stylesheet" href="project-backgrounds.css">{profile_style}<script src="site.js" defer></script></head>
-<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{about_active}" href="about.html">자기소개</a><a class="{skill_active}" href="skills.html">스킬</a><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{about_active}" href="about.html">자기소개</a><a class="{skill_active}" href="skills.html">스킬</a><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav>{profile_top_download}</div></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{profile_download}{ext(GH,'GitHub')}{ext(PDF,'PDF 다운로드')}</div></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="프로젝트 이미지 크게 보기"><button class="close" type="button" autofocus>닫기</button><img alt=""><p></p></dialog></body></html>'''
@@ -123,11 +125,10 @@ page('skills.html','기술과 사용 경험',skills,'skills')
     encoding='utf-8',
 )
 
-campus_media='<figure><div class="phone-pair">'+zoom('campus-map.jpg','캠퍼스 위치 탐색의 실제 지도 화면')+zoom('campus-room.jpg','캠퍼스 위치 탐색의 실제 방 화면')+'</div><figcaption class="chart-caption">실제 Android 앱의 지도와 방 화면</figcaption></figure>'
-campus=project_hero('캠퍼스 위치 탐색','목표 장소를 방문하며 점수를 모으고,<br>5분 뒤 순위를 확인하는 Android 게임','2023.09–2024.06 · 2인 졸업작품','Android 앱 · 서버 API 연동','Java · Naver Map · Volley · HTTP · Socket.IO','AI 코드를 검증·수정하며 앱과 API 연동을 주도했습니다. 팀원은 장소 데이터 관리와 테스트를 맡았습니다.',campus_media)
-campus+=case('이동과 득점을 지도 위에 연결', '''<div class="process"><div class="process-item"><h3>현재 위치 표시</h3><p>Naver Map API로 위치와 목표 장소를 표시</p></div><div class="process-item"><h3>목표 장소 방문</h3><p>목표 50m 이내에 도착하면 득점</p></div><div class="process-item"><h3>5분 경기 종료</h3><p>점수를 저장하고 순위를 조회</p></div></div><p class="scope">외부 포트포워딩을 통한 접속을 확인하고, 2인 시연에서 이동·득점을 확인했습니다.</p>''',('앱 코드',CAMPUS+'/blob/master/app/src/main/java/com/example/test1/InGameActivity.java'))
-campus+=case('위치 갱신과 방 상태의 통신을 구분', '''<table class="data-table"><thead><tr><th>데이터</th><th>통신</th><th>앱의 동작</th></tr></thead><tbody><tr><td>내 위치</td><td>위치 변경 시 PHP POST</td><td>위도·경도 저장 요청</td></tr><tr><td>다른 참가자 위치</td><td>5초마다 HTTP GET</td><td>ID별 지도 표시 갱신</td></tr><tr><td>입퇴장·게임 시작</td><td>Socket.IO 이벤트</td><td>참가 상태·시작 반영</td></tr><tr><td>방 만들기</td><td>HTTP POST /api/rooms</td><td>응답을 방 화면에 연결</td></tr></tbody></table><div class="details-group"><details><summary>당시 확인한 범위와 남은 작업</summary><div class="detail-body"><p>2인 시연에서 이동·득점을 확인했습니다. 참가자 중복 표시 문제와 사진·힌트 기능은 남은 작업이었습니다.</p></div></details></div>''',('위치 코드',CAMPUS+'/blob/master/app/src/main/java/com/example/test1/InGameActivity.java'),('방 코드',CAMPUS+'/blob/master/app/src/main/java/com/example/test1/RoomActivity.java'))
-campus+=next_project('tingle.html','Tingle')
-page('campus.html','캠퍼스 위치 탐색',campus)
+# Keep the reviewed graduation project as a canonical source with its own print layout.
+(OUT / 'campus.html').write_text(
+    (ROOT / 'content/campus/page.html').read_text(encoding='utf-8'),
+    encoding='utf-8',
+)
 
 print('Built:', ', '.join(p.name for p in OUT.glob('*.html')))

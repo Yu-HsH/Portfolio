@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>캠퍼스 위치 탐색 · 황성현 포트폴리오</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <main class="sheet" aria-label="캠퍼스 위치 탐색 · 서비스와 구현 경험">
+    <header class="page-top"><span>황성현 · 졸업작품</span><span>Android · 지도 및 서버 연동</span></header>
+    <div class="sheet-content">
+      <section class="intro" aria-label="프로젝트 소개와 담당">
+        <div class="intro-copy">
+          <h1>캠퍼스 위치 탐색</h1>
+          <p class="lead">GPS로 목표 장소를 방문해 득점하고,<br>5분간 경쟁하는 Android 게임</p>
+          <p class="project-facts">2023.09–2024.06 · 2인 졸업작품</p>
+          <div class="ownership">
+            <h2>내가 맡은 일</h2>
+            <ul>
+              <li>지도·위치·득점·경기 흐름 구현</li>
+              <li>HTTP API · Socket.IO 방 이벤트 연동</li>
+              <li>AI 생성 코드 검토·수정 및 실제 단말 시연</li>
+            </ul>
+          </div>
+          <p class="stack"><strong>사용 기술</strong> Java · Android · Naver Map<br>Volley · HTTP · Socket.IO</p>
+        </div>
+        <div class="screens">
+          <figure><img src="../../docs/assets/campus-map.jpg" alt="Android 앱의 초기 캠퍼스 지도 화면"><figcaption>지도 화면</figcaption></figure>
+          <figure><img src="../../docs/assets/campus-room.jpg" alt="Android 앱의 참가자 목록과 게임 시작 버튼"><figcaption>방 UI</figcaption></figure>
+        </div>
+      </section>
+      <section class="case" aria-label="경기 흐름 구현">
+        <h2>위치 기반 경기 흐름 구현</h2>
+        <ol class="flow">
+          <li><h3>방 생성 및 시작</h3><p>방 생성 API·입장 및<br>시작 이벤트 연결</p></li>
+          <li><h3>목표 방문 · 득점</h3><p><strong>50m 미만</strong> 도착 시 +1점,<br>마커 제거·점수 저장 요청</p></li>
+          <li><h3>5분 종료</h3><p>최종 점수 저장 요청 및<br>순위 조회·결과 표시</p></li>
+        </ol>
+      </section>
+      <section class="case" aria-label="통신 방식 구분">
+        <h2>위치 갱신과 방 상태의 통신 구분</h2>
+        <table class="data-table">
+          <thead><tr><th scope="col">데이터</th><th scope="col">통신 방식</th><th scope="col">앱의 동작</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">방 생성</th><td>HTTP POST /api/rooms</td><td>응답 성공 시 방 화면 이동</td></tr>
+            <tr><th scope="row">입퇴장·시작</th><td>Socket.IO 이벤트</td><td>참가자 목록 갱신·경기 전환</td></tr>
+            <tr><th scope="row">내 위치 변경</th><td>PHP API · HTTP POST</td><td>사용자 ID·위도·경도 저장 요청</td></tr>
+            <tr><th scope="row">전체 참가자 위치</th><td>HTTP GET · 5초 간격</td><td>ID별 지도 마커 생성·갱신</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="case verification" aria-label="시연 및 개선점">
+        <h2>시연에서 확인한 범위와 남은 개선점</h2>
+        <div class="verification-grid">
+          <div><h3>당시 확인</h3><ul><li>외부 접속 확인(포트포워딩)</li><li>2인 시연에서 이동·득점 확인</li></ul></div>
+          <div><h3>남은 개선점</h3><ul><li>참가자 중복 표시 문제</li><li>사진·힌트 기능 미완료</li></ul></div>
+        </div>
+        <p class="note">공개 Java 코드와 당시 시연 기록 기준 · 현재 서버 실행 및 다인·성능 검증은 미확인</p>
+      </section>
+      <nav class="sources" aria-label="공개 소스 코드">
+        <span>공개 코드</span>
+        <span><a href="https://github.com/Yu-HsH/Yu-exploring-Game/blob/master/app/src/main/java/com/example/test1/InGameActivity.java">GPS·득점</a></span>
+        <span><a href="https://github.com/Yu-HsH/Yu-exploring-Game/blob/master/app/src/main/java/com/example/test1/MakingActivity.java">방 생성</a></span>
+        <span><a href="https://github.com/Yu-HsH/Yu-exploring-Game/blob/master/app/src/main/java/com/example/test1/RoomActivity.java">방 이벤트</a></span>
+      </nav>
+    </div>
+    <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/campus.html">황성현 · 캠퍼스 위치 탐색</a></span><span>1 / 1</span></footer>
+  </main>
+</body>
+</html>
