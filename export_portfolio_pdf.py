@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine a one-page profile with the approved portfolio project layouts."""
+"""Combine separate one-page introduction and skills with the project layouts."""
 import argparse
 import io
 import http.server
@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "Hwang_Seonghyeon_Web_Portfolio.pdf"
 APPROVED_PDFS = {
-    "skills.html": (DOCS / "Profile_Skills.pdf", 1),
+    "about.html": (DOCS / "Introduction.pdf", 1),
+    "skills.html": (DOCS / "Skills.pdf", 1),
     "tingle.html": (DOCS / "Tingle_Portfolio.pdf", 2),
     "wiki.html": (DOCS / "Wiki_Race_Portfolio.pdf", 3),
     "getout.html": (DOCS / "GetOut_Portfolio.pdf", 2),
@@ -19,6 +20,17 @@ APPROVED_PDFS = {
 }
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
+    ("about.html", "자기소개"),
+    ("skills.html", "기술과 사용 경험"),
+    ("tingle.html", "Tingle"),
+    ("wiki.html", "Wiki Race"),
+    ("getout.html", "GetOut"),
+    ("melly.html", "Melly"),
+    ("campus.html", "캠퍼스 위치 탐색"),
+]
+# Recognize only the two published predecessor layouts when replacing the
+# introduction and skills. Project ranges remain tied to their own bookmarks.
+MERGED_PROFILE_PAGES = [
     ("skills.html", "자기소개 · 기술과 사용 경험"),
     ("tingle.html", "Tingle"),
     ("wiki.html", "Wiki Race"),
@@ -26,8 +38,6 @@ PAGES = [
     ("melly.html", "Melly"),
     ("campus.html", "캠퍼스 위치 탐색"),
 ]
-# Accept only this known previous layout when merging its introduction and
-# skills sections into the new one-page profile. Other pages keep their ranges.
 LEGACY_PAGES = [
     ("index.html", "소개 · 프로젝트 목록"),
     ("skills.html", "기술과 사용 경험"),
@@ -137,7 +147,7 @@ def _approved_readers():
     readers = {}
     for name, (path, expected_pages) in APPROVED_PDFS.items():
         if not path.is_file():
-            project = "profile" if name == "skills.html" else name.removesuffix(".html")
+            project = "profile" if name in {"about.html", "skills.html"} else name.removesuffix(".html")
             raise FileNotFoundError(
                 f"Run python scripts/render_{project}_pdf.py before exporting the portfolio"
             )
@@ -157,7 +167,7 @@ def _save_portfolio(writer, bookmarks, expected_text=None, expected_links=None):
     writer.add_metadata({
         "/Title": "황성현 개발자 포트폴리오 - 게임 · 웹 · IoT",
         "/Author": "황성현",
-        "/Subject": "자기소개·기술 1쪽과 프로젝트 5개 통합",
+        "/Subject": "자기소개 1쪽·기술 경험 1쪽과 프로젝트 5개 통합",
     })
     # Validate a temporary file before replacing the existing downloadable PDF.
     candidate = OUTPUT.with_name(OUTPUT.stem + ".pending.pdf")
@@ -201,14 +211,16 @@ def replace_approved_sections(approved):
         raise RuntimeError("Expected one top-level bookmark for each portfolio section")
     actual_titles = [str(item["/Title"]) for item in outline]
     source_layout = next(
-        (layout for layout in (PAGES, LEGACY_PAGES)
+        (layout for layout in (PAGES, MERGED_PROFILE_PAGES, LEGACY_PAGES)
          if actual_titles == [title for _, title in layout]),
         None,
     )
     if source_layout is None:
         raise RuntimeError("The existing PDF section order does not match the portfolio")
-    if source_layout is LEGACY_PAGES and "skills.html" not in approved:
-        raise RuntimeError("Merging the previous introduction and skills requires the approved profile PDF")
+    if source_layout is not PAGES and not {"about.html", "skills.html"}.issubset(approved):
+        raise RuntimeError(
+            "Replacing the previous profile layout requires both approved introduction and skills PDFs"
+        )
     starts = [original.get_destination_page_number(item) for item in outline]
     if starts[0] != 0 or any(a >= b for a, b in zip(starts, starts[1:])):
         raise RuntimeError("Existing PDF section boundaries are invalid")
@@ -317,7 +329,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--replace-approved-sections", action="store_true",
-        help="Update the one-page profile and approved project sections; preserve other pages",
+        help="Update the separate introduction, skills and approved project sections; preserve other pages",
     )
     args = parser.parse_args()
     approved = _approved_readers()

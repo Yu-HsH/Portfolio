@@ -14,12 +14,13 @@
 | [Melly](https://yu-hsh.github.io/Portfolio/melly.html) | 1:1 영상 팬미팅 | 팀장·PM · 통합 QA · Java 백엔드 수정 |
 | [캠퍼스 위치 탐색](https://yu-hsh.github.io/Portfolio/campus.html) | 위치 기반 Android 게임 | 앱 구현과 서버 API 연동 |
 
-[자기소개와 기술 사용 경험](https://yu-hsh.github.io/Portfolio/skills.html)
+[자기소개](https://yu-hsh.github.io/Portfolio/about.html) · [스킬과 경험 수준](https://yu-hsh.github.io/Portfolio/skills.html)
 
 ## 수정과 실행
 
 - 공통 페이지 구성: `build_site.py`
-- 자기소개·스킬 공통 원고: `content/profile/overview.html` (홈페이지 상단·`skills.html`·전용 PDF에서 공유)
+- 자기소개 원고: `content/profile/overview.html` (홈페이지 상단·`about.html`·전용 PDF에서 공유)
+- 스킬 원고: `content/profile/skills.html` (`skills.html`·전용 PDF에서 공유)
 - 자기소개·스킬 디자인: `docs/profile.css`, `content/profile/print.css`
 - GetOut 확정 원본: `content/getout/page.html` (빌드 시 기존 `getout.html` 주소로 반영)
 - GetOut 디자인·동작: `docs/getout.css`, `docs/getout.js`
@@ -62,7 +63,7 @@ GitHub Pages 게시 경로는 `main` 브랜치의 `/docs`입니다.
 
 [통합 PDF 다운로드](https://yu-hsh.github.io/Portfolio/Hwang_Seonghyeon_Web_Portfolio.pdf) · `docs/Hwang_Seonghyeon_Web_Portfolio.pdf`
 
-`export_portfolio_pdf.py`와 GitHub Actions를 이용해 자기소개·스킬과 5개 프로젝트를 PDF로 연결합니다. 자기소개·스킬 1쪽·Tingle 2쪽·Wiki Race 3쪽·GetOut 2쪽·Melly 2쪽은 전용 인쇄 레이아웃을 삽입하고, 캠퍼스 위치 탐색은 기존 방식으로 출력합니다. 자기소개와 스킬은 공통 웹 원고를 사용하며 통합 PDF에서도 한 쪽으로 끝납니다. PDF 목차 북마크가 포함되어 있으며, 동영상은 클릭 가능한 미리보기 이미지와 웹 원본 링크로 표시됩니다.
+`export_portfolio_pdf.py`와 GitHub Actions를 이용해 자기소개·스킬과 5개 프로젝트를 PDF로 연결합니다. 자기소개 1쪽·스킬 1쪽·Tingle 2쪽·Wiki Race 3쪽·GetOut 2쪽·Melly 2쪽은 전용 인쇄 레이아웃을 삽입하고, 캠퍼스 위치 탐색은 기존 방식으로 출력합니다. 자기소개와 스킬은 각각 공통 웹 원고를 사용하며 통합 PDF에서도 별도의 한 쪽으로 끝납니다. PDF 목차 북마크가 포함되어 있으며, 동영상은 클릭 가능한 미리보기 이미지와 웹 원본 링크로 표시됩니다.
 
 전용 PDF는 다음 명령으로 생성합니다. Python 의존성은 `weasyprint==70.0`, `pypdf`이며 Noto Sans CJK KR 폰트를 사용합니다.
 
@@ -75,9 +76,9 @@ python scripts/render_melly_pdf.py
 python export_portfolio_pdf.py
 ```
 
-[자기소개·스킬 PDF 1쪽 보기](https://yu-hsh.github.io/Portfolio/Profile_Skills.pdf) · [Tingle PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Tingle_Portfolio.pdf) · [Wiki Race PDF 3쪽 보기](https://yu-hsh.github.io/Portfolio/Wiki_Race_Portfolio.pdf) · [GetOut PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/GetOut_Portfolio.pdf) · [Melly PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Melly_Portfolio.pdf)
+[자기소개 PDF 1쪽 보기](https://yu-hsh.github.io/Portfolio/Introduction.pdf) · [스킬 PDF 1쪽 보기](https://yu-hsh.github.io/Portfolio/Skills.pdf) · [Tingle PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Tingle_Portfolio.pdf) · [Wiki Race PDF 3쪽 보기](https://yu-hsh.github.io/Portfolio/Wiki_Race_Portfolio.pdf) · [GetOut PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/GetOut_Portfolio.pdf) · [Melly PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Melly_Portfolio.pdf)
 
-자기소개·스킬·Tingle·Wiki Race·GetOut·Melly의 인쇄 원본만 바뀌었을 때는 기존 통합 PDF의 해당 구간만 교체할 수 있습니다. 이 명령은 기존 PDF의 책갈피로 구간을 찾아 나머지 페이지와 링크를 보존합니다. 이전에 분리된 소개·스킬 5쪽 구성과 현재의 통합 1쪽 구성 모두 지원합니다. 다른 프로젝트의 내용도 바뀌었다면 위의 전체 생성 명령을 사용합니다.
+자기소개·스킬·Tingle·Wiki Race·GetOut·Melly의 인쇄 원본만 바뀌었을 때는 기존 통합 PDF의 해당 구간만 교체할 수 있습니다. 이 명령은 기존 PDF의 책갈피로 구간을 찾아 나머지 페이지와 링크를 보존합니다. 이전에 합쳐진 소개·스킬 1쪽 구성, 오래된 소개·스킬 5쪽 구성, 현재의 각 1쪽 구성 모두 지원합니다. 다른 프로젝트의 내용도 바뀌었다면 위의 전체 생성 명령을 사용합니다.
 
 ```sh
 python export_portfolio_pdf.py --replace-approved-sections
@@ -91,4 +92,4 @@ python export_portfolio_pdf.py --replace-approved-sections
 
 2026-12-16에 Melly 원본 커밋과 Jira 이슈를 대조해 사례를 개조식으로 정리했습니다. 자막 준비 요청의 실패 격리와 인플루언서 종료 흐름의 재현·수정 코드 대조를 중심으로 웹 페이지와 전용 2쪽 PDF를 유지합니다. Mockito 검사 기준과 코드 대조 범위를 명시하고, NO_SHOW 연쇄는 조사 가설로 구분했습니다.
 
-2026-12-16에 자기소개와 스킬을 합쳐 웹·PDF 한 페이지 분량으로 정리했습니다. 짧은 소개·학력/교육/자격과 스킬 6행을 공통 원고로 사용하고, 기술 아이콘·경험 범위·프로젝트별 작업 연결을 유지합니다. 홈페이지에서는 이 블록 아래에 프로젝트 목록이 이어지며, 통합 PDF의 첫 장에는 소개와 스킬만 담습니다.
+2026-12-16에 자기소개와 스킬을 독립된 한 페이지로 각각 정리했습니다. 자기소개는 한 줄 소개와 프로젝트에서 드러난 강점·협업 방식·교육·자격을 담고, 스킬은 3단계 경험 수준의 기준과 수행 가능한 작업을 연결합니다. 두 페이지 모두 웹과 PDF가 같은 원고를 사용하며, 홈페이지의 자기소개 아래에는 기존 프로젝트 목록이 이어집니다.

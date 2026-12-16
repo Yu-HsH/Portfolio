@@ -60,17 +60,18 @@ def case(title, body, *links):
 def page(filename, title, body, active='projects'):
     project_active = 'active' if active == 'projects' else ''
     skill_active = 'active' if active == 'skills' else ''
+    about_active = 'active' if active == 'about' else ''
     project_slug = filename.removesuffix('.html')
     body_class = f'project-page project-{project_slug}' if project_slug in {'tingle','wiki','getout','melly','campus'} else ''
     profile_style = ''
     profile_download = ''
-    if filename in {'index.html', 'skills.html'}:
+    if filename in {'index.html', 'about.html', 'skills.html'}:
         body_class = 'profile-page'
         profile_style = '<link rel="stylesheet" href="profile.css">'
-        profile_download = ext(SITE + '/Profile_Skills.pdf', '소개·스킬 PDF')
+        profile_download = ext(SITE + ('/Skills.pdf' if filename == 'skills.html' else '/Introduction.pdf'), '스킬 PDF' if filename == 'skills.html' else '자기소개 PDF')
     html = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 황성현</title><meta name="description" content="황성현의 게임·웹·IoT 프로젝트와 기술, 구현·운영·검증 경험을 소개합니다."><meta name="theme-color" content="#1c5a43"><link rel="canonical" href="{SITE}/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="technologies.css"><link rel="stylesheet" href="project-backgrounds.css">{profile_style}<script src="site.js" defer></script></head>
-<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="{skill_active}" href="skills.html">소개·스킬</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{about_active}" href="about.html">자기소개</a><a class="{skill_active}" href="skills.html">스킬</a><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main id="main" class="wrap">{body}</main>
 <footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{profile_download}{ext(GH,'GitHub')}{ext(PDF,'PDF 다운로드')}</div></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="프로젝트 이미지 크게 보기"><button class="close" type="button" autofocus>닫기</button><img alt=""><p></p></dialog></body></html>'''
@@ -92,9 +93,11 @@ overview = (ROOT / 'content/profile/overview.html').read_text(encoding='utf-8')
 home = overview + f'''<section id="projects" class="section"><div class="section-head"><h2>대표 프로젝트</h2><p>구현한 서비스와 문제를 해결한 과정</p></div><div class="project-grid">{tiles}</div></section>
 <section class="section"><div class="section-head"><h2>함께 만든 서비스</h2></div><div class="other-projects"><a class="other-row" href="melly.html"><div class="media"><img class="melly-thumb" src="assets/melly-landing.png" alt="Melly 랜딩페이지" width="1440" height="900" loading="lazy"></div><div><h3>Melly</h3><p>팬과 인플루언서를 순서대로 연결하는 1:1 영상 팬미팅</p><p class="role">팀장·PM · 통합 QA · Java 백엔드 수정</p></div><span class="open">프로젝트 보기</span></a><a class="other-row" href="campus.html"><div class="media"><img class="campus-thumb" src="assets/campus-map.jpg" alt="캠퍼스 위치 탐색 지도 화면" loading="lazy"></div><div><h3>캠퍼스 위치 탐색</h3><p>목표 장소를 방문하며 점수를 모으는 Android 게임</p><p class="role">졸업작품 · 앱 구현과 서버 API 연동</p></div><span class="open">프로젝트 보기</span></a></div></section>
 '''
-page('index.html','개발자 포트폴리오',home)
+page('index.html','개발자 포트폴리오',home,'about')
 
-page('skills.html','자기소개와 기술 경험',overview,'skills')
+page('about.html','자기소개',overview,'about')
+skills = (ROOT / 'content/profile/skills.html').read_text(encoding='utf-8')
+page('skills.html','기술과 사용 경험',skills,'skills')
 
 # Keep the approved survey -> matching -> explanation sequence as canonical source.
 (OUT / 'tingle.html').write_text(

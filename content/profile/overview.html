@@ -1,30 +1,18 @@
-<section id="about" class="profile-sheet" aria-labelledby="profile-name">
-  <header class="profile-intro">
-    <div class="profile-copy">
-      <p class="profile-fields">게임 · 웹 · IoT</p>
-      <h1 id="profile-name">황성현</h1>
-      <ul class="profile-summary">
-        <li>게임 플레이어 조작·IoT 키링 매칭 계산·개인 웹게임 운영 경험</li>
-        <li>기능 구현·API 연동 후 로그와 실제 사용 흐름으로 문제 재현·수정 확인</li>
-      </ul>
-      <p class="profile-history">영남대학교 정보통신공학과 · SSAFY 15기 Java·AI 과정 · 정보처리기사</p>
-    </div>
+<section id="about" class="intro-sheet" aria-labelledby="profile-name">
+  <header class="intro-hero">
+    <div><p class="profile-fields">게임 · 웹 · IoT</p><h1 id="profile-name">황성현</h1><p class="intro-tagline">기능을 구현하고, 실제 사용에서 드러난 문제를 개선하는 개발자</p><p class="intro-summary">플레이어 기능 구현부터 파트 간 연동, 개인 웹게임 운영까지 경험했습니다.</p></div>
     <img class="profile-portrait" src="assets/portrait.jpg" alt="황성현 프로필 사진" width="204" height="270">
   </header>
-  <section id="skills" class="profile-skills" aria-labelledby="profile-skills-title">
-    <div class="profile-section-head"><h2 id="profile-skills-title">기술과 사용 경험</h2><p>프로젝트에서 직접 맡은 작업 기준</p></div>
-    <table class="profile-skill-table">
-      <colgroup><col class="tech-col"><col><col class="project-col"></colgroup>
-      <thead><tr><th scope="col">기술 · 경험 범위</th><th scope="col">실제로 한 일</th><th scope="col">프로젝트</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/python.svg" alt="" width="24" height="24"><span>Python · FastAPI</span></div><span class="profile-scope">구현·검증</span></th><td class="profile-work">설문 분석 서버 이식·웹/서버 점수 비교<br>GMS 설명 생성·근거 검사 구성</td><td class="profile-project"><a href="tingle.html">Tingle</a></td></tr>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/unity.svg" alt="" width="24" height="24"><span>C# · Unity · Photon Fusion</span></div><span class="profile-scope">구현·검증</span></th><td class="profile-work">플레이어 조작·전투 반응·사운드 구현<br>입력 수명주기 수정 후 5인 플레이 검증</td><td class="profile-project"><a href="getout.html">GetOut</a></td></tr>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/java.svg" alt="" width="24" height="24"><span>Java · Android</span></div><span class="profile-scope">구현·검증</span></th><td class="profile-work">지도·위치·득점·방 API·입퇴장 이벤트 연동<br>2인 시연으로 이동·득점 확인</td><td class="profile-project"><a href="campus.html">캠퍼스 위치 탐색</a></td></tr>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/spring.svg" alt="" width="24" height="24"><span>Spring Boot · Mockito</span></div><span class="profile-scope">수정·연동</span></th><td class="profile-work">자막 준비 요청의 예외 처리 수정<br>호출 응답·상태를 검사하는 Mockito 기대값 수정</td><td class="profile-project"><a href="melly.html">Melly</a></td></tr>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/react.svg" alt="" width="24" height="24"><span>React · Supabase · PostgreSQL</span></div><span class="profile-scope">활용·운영</span></th><td class="profile-work">AI 구현 코드 기반으로 게임 규칙·변경 범위 결정<br>운영 배포·장애 재현·DB 변경 검증</td><td class="profile-project"><a href="wiki.html">Wiki Race</a></td></tr>
-        <tr><th scope="row"><div class="profile-tech"><img src="assets/icons/git.svg" alt="" width="24" height="24"><span>Git · Jira</span></div><span class="profile-scope">협업·검증</span></th><td class="profile-work">변경 내용·MR 검토<br>재현 로그·이슈를 바탕으로 통합 동작 확인</td><td class="profile-project"><a href="getout.html">GetOut</a> · <a href="melly.html">Melly</a></td></tr>
-      </tbody>
-    </table>
+  <section class="strength-section" aria-labelledby="strength-title">
+    <h2 id="strength-title">프로젝트에서 드러난 강점</h2>
+    <div class="intro-strengths">
+      <article class="strength"><header><h3>플레이 흐름 구현</h3><a href="getout.html">GetOut · Player / Sound</a></header><ul><li>이동·전투 반응·공격 모션·사운드 구현</li><li>팀원의 분석을 바탕으로 입력 수명주기 수정</li><li>5인 재검증에서 퇴장 후 남은 4명의 조작 유지 확인</li></ul></article>
+      <article class="strength"><header><h3>파트 간 기준 정리</h3><a href="tingle.html">Tingle · AI 서버 / 연동</a></header><ul><li>팀의 설문 분석 로직을 Python 서버로 이식</li><li>합산·반올림·동점 처리 기준을 맞춰 결과 대조</li><li>백엔드·IoT와 비교할 입력·기대값 공유</li></ul></article>
+      <article class="strength"><header><h3>운영하며 개선 판단</h3><a href="wiki.html">Wiki Race · 개인 프로젝트</a></header><ul><li>탐색·대전·보상 규칙과 기능 역할 결정</li><li>플레이 오류 재현·개선안과 측정 결과 검토</li><li>기존 기록 보존 확인·운영 후 다인 재검증</li></ul></article>
+    </div>
   </section>
-  <p class="profile-ai-note">AI 도구와 협업해 개발했으며, 프로젝트별로 직접 담당한 작업과 협업 범위를 구분했습니다.</p>
+  <div class="intro-bottom">
+    <section aria-labelledby="work-style-title"><h2 id="work-style-title">협업과 개발 방식</h2><ul class="work-style"><li><strong>Melly 팀장·PM</strong> 문제·검증 범위 이슈화, 담당자 수정 검토</li><li><strong>AI 활용</strong> 학습·코드 검토·구현 자동화에 활용. Wiki Race의 규칙·변경 범위·운영 판단은 직접 담당</li></ul></section>
+    <section aria-labelledby="background-title"><h2 id="background-title">교육·자격</h2><ul class="profile-history"><li><strong>영남대학교</strong> 정보통신공학과</li><li><strong>SSAFY 15기</strong> Java·AI 과정</li><li><strong>정보처리기사</strong> 2024년 취득</li></ul></section>
+  </div>
 </section>
