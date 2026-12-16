@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine portfolio pages with the approved Tingle and GetOut print layouts."""
+"""Combine portfolio pages with the approved Tingle, Wiki Race and GetOut layouts."""
 import argparse
 import io
 import http.server
@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "Hwang_Seonghyeon_Web_Portfolio.pdf"
 APPROVED_PDFS = {
-    "tingle.html": DOCS / "Tingle_Portfolio.pdf",
-    "getout.html": DOCS / "GetOut_Portfolio.pdf",
+    "tingle.html": (DOCS / "Tingle_Portfolio.pdf", 2),
+    "wiki.html": (DOCS / "Wiki_Race_Portfolio.pdf", 3),
+    "getout.html": (DOCS / "GetOut_Portfolio.pdf", 2),
 }
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
@@ -122,15 +123,18 @@ def _optimize_for_upload(path):
 
 def _approved_readers():
     readers = {}
-    for name, path in APPROVED_PDFS.items():
+    for name, (path, expected_pages) in APPROVED_PDFS.items():
         if not path.is_file():
             project = name.removesuffix(".html")
             raise FileNotFoundError(
                 f"Run python scripts/render_{project}_pdf.py before exporting the portfolio"
             )
         reader = PdfReader(str(path))
-        if len(reader.pages) != 2:
-            raise RuntimeError(f"The approved {path.stem} PDF must have exactly two pages")
+        if len(reader.pages) != expected_pages:
+            raise RuntimeError(
+                f"The approved {path.stem} PDF must have exactly {expected_pages} pages; "
+                f"got {len(reader.pages)}"
+            )
         readers[name] = reader
     return readers
 
@@ -289,7 +293,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--replace-approved-sections", action="store_true",
-        help="Update only Tingle and GetOut in the existing combined PDF; preserve other pages",
+        help="Update Tingle, Wiki Race and GetOut in the existing combined PDF; preserve other pages",
     )
     args = parser.parse_args()
     approved = _approved_readers()

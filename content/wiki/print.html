@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki Race · 황성현 포트폴리오</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <main>
+    <section class="sheet page-one" aria-label="1쪽 · 게임과 선택">
+      <header class="page-top"><span>황성현 · 개인 프로젝트</span><span>01 · 게임과 선택</span></header>
+      <div class="sheet-content">
+        <header class="project-heading">
+          <div><h1>Wiki Race</h1><p class="project-lead">위키백과의 링크를 따라<br>목표 문서에 먼저 도착하는 게임</p></div>
+          <p class="project-stack">React · Vite<br>Supabase · PostgreSQL</p>
+        </header>
+
+        <div class="ownership">
+          <p><strong>담당</strong> 게임 규칙·변경 범위 결정, 운영 배포, 장애 재현·검증</p>
+          <p class="support"><strong>AI 활용</strong> 코드 구현·검증 자동화에 주로 활용</p>
+        </div>
+
+        <figure class="play-figure">
+          <img src="../../docs/assets/wiki/wiki-play.jpg" alt="알레르기 문서에서 넷플릭스를 목표로 본문 링크를 고르는 Wiki Race 플레이 화면">
+          <figcaption>‘알레르기’에서 출발해 ‘넷플릭스’를 탐색 · 현재 문서·목표·이동 경로 확인</figcaption>
+        </figure>
+
+        <div class="feature-grid">
+          <div><strong>혼자 탐험하고 기록</strong><ul><li>랜덤·목표 지정 탐험</li><li>하루 한 코스와 기록 경쟁</li></ul></div>
+          <div><strong>같은 코스에서 대전</strong><ul><li>1:1 · 3–8인 순위 경쟁</li><li>상대 진행·결과·재경기</li></ul></div>
+          <div><strong>플레이 이후에도 누적</strong><ul><li>XP·레벨·업적과 보상</li><li>프로필 장착·랭킹 표시</li></ul></div>
+        </div>
+
+        <section class="decision-block">
+          <h2>항상 보이던 링크 목록을 탐색 아이템으로</h2>
+          <dl class="reason-list compact">
+            <div><dt>이전</dt><dd>본문 잘림으로 누락된 링크를 ‘빠른 링크’ 목록으로 보완</dd></div>
+            <div><dt>판단</dt><dd>본문 전체 표시 후 기본 목록의 필요성 감소</dd></div>
+            <div><dt>변경</dt><dd><ul class="copy-points"><li>‘링크만 보기’ 아이템으로 전환</li><li>단어 검색과 이동할 링크 탐색의 역할 구분</li></ul></dd></div>
+          </dl>
+        </section>
+
+        <nav class="sources" aria-label="1쪽 근거">
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/pages/MainPage.jsx#L681-L708">게임·기능 코드</a>
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/wiki-race-2.0-handoff/01-CONFIRMED-SPEC.md#L14-L18">선택 이유 · 2026.09.30</a>
+          <a href="https://wiki-dusky-one.vercel.app/">게임 열기</a>
+        </nav>
+      </div>
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/wiki.html">황성현 · Wiki Race</a></span><span>2026.12.15</span><span>1 / 3</span></footer>
+    </section>
+
+    <section class="sheet page-two" aria-label="2쪽 · 아이템과 성능 개선">
+      <header class="page-top"><span>황성현 · Wiki Race</span><span>02 · 아이템과 성능 개선</span></header>
+      <div class="sheet-content">
+        <header class="page-heading"><h1>아이템 확장에 따른 처리 비용 개선</h1><p>보유 2칸 · 탐색·방해·대응·복귀 선택</p></header>
+
+        <div class="item-row">
+          <div><img src="../../docs/assets/wiki/links_only.png" alt=""><p><strong>링크만 보기</strong><span>이동할 링크 탐색</span></p></div>
+          <div><img src="../../docs/assets/wiki/ink_blind.png" alt=""><p><strong>먹물</strong><span>상대 문서 가림</span></p></div>
+          <div><img src="../../docs/assets/wiki/reverse_link_parry.png" alt=""><p><strong>역링크패링</strong><span>공격 경고에 대응</span></p></div>
+          <div><img src="../../docs/assets/wiki/path_bookmark.png" alt=""><p><strong>책갈피</strong><span>표시한 문서 복귀</span></p></div>
+        </div>
+
+        <section class="performance-case search-case">
+          <h2>검색 준비 중 실행 한도를 넘는 문제</h2>
+          <div class="case-columns search-columns">
+            <dl class="reason-list">
+              <div><dt>문제</dt><dd>큰 문서의 검색 준비 중 실행 한도 초과</dd></div>
+              <div><dt>검토</dt><dd>전체 문서 사전 준비 시<br>시작 대기·외부 요청 증가 가능</dd></div>
+              <div><dt>수정</dt><dd><ul class="copy-points"><li>하위 텍스트·링크 정규화 반복 축소</li><li>계산 결과 재사용</li></ul></dd></div>
+              <div><dt>선택 이유</dt><dd><ul class="copy-points"><li>파싱 단계 유지</li><li>표·줄바꿈·검색 결과 일치 검증</li></ul></dd></div>
+            </dl>
+            <div class="result-box">
+              <p class="result-title">같은 문서·판본으로 검색 준비 75회</p>
+              <div class="attempt"><p><span>수정 전</span><strong>성공 68 · 실패 7</strong></p><div class="attempt-bar"><span style="width:90.6667%"></span><i style="width:9.3333%"></i></div></div>
+              <div class="attempt"><p><span>수정 후</span><strong>성공 75 · 실패 0</strong></p><div class="attempt-bar"><span style="width:100%"></span></div></div>
+              <p class="measure-note">2026.11.03 · 격리 환경<br>5개 문서 × (최초 준비 5회 + 재사용 10회)</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="performance-case roulette-case">
+          <h2>룰렛 1차 개선 후 남은 반복 검사 축소</h2>
+          <ul class="case-intro copy-points"><li>처리 흐름: 적용 가능한 효과 검사 후 추첨</li><li>병목: 같은 방의 문서·이동 제한 조건 반복 조회</li></ul>
+          <div class="case-columns roulette-columns">
+            <dl class="reason-list">
+              <div><dt>1차</dt><dd><ul class="copy-points"><li>목적지 관계 1회 계산으로 문서 조회 축소</li><li>링크 차단 여부의 반복 검사 잔존</li></ul></dd></div>
+              <div><dt>2차</dt><dd>유효한 이동 링크·목적지 선별 후<br>목표·이동 제한 조건 검사</dd></div>
+              <div><dt>선택 이유</dt><dd><ul class="copy-points"><li>후보 내용·순서와 추첨 규칙 유지</li><li>계측된 병목 함수 1곳만 수정</li></ul></dd></div>
+            </dl>
+            <div class="result-box">
+              <p class="result-title">같은 입력 3쌍의 내부 SQL 시간</p>
+              <table class="data-table"><thead><tr><th>비교</th><th>기존</th><th>2차 수정</th></tr></thead><tbody><tr><th>1</th><td>2,362 ms</td><td>523 ms</td></tr><tr><th>2</th><td>2,373 ms</td><td>547 ms</td></tr><tr><th>3</th><td>2,424 ms</td><td>660 ms</td></tr></tbody></table>
+              <p class="measure-note">2026.12.10 · 4인 격리 환경<br>문서당 870개 링크 · 고정 입력<br>함수 추적을 끄고 비교</p>
+            </div>
+          </div>
+          <div class="result-strip"><p><strong>확인</strong> 후보 배열 68개 사례 일치 · 12월 11일 운영 함수 적용</p><p class="support">운영 전체 지연 개선율 미측정</p></div>
+        </section>
+
+        <nav class="sources" aria-label="2쪽 근거">
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/docs/ops/SEARCH-CPU-2026-11-03.md">검색 변경·측정 기록</a>
+          <a href="https://github.com/Yu-HsH/wiki/blob/c173db1d7ff0fba813e3fa5e70a03fa20b265f29/server-proposals/s5-roulette-profile-20261210/rollout-notes.md#L9-L43">룰렛 1·2차 비교 기록</a>
+          <a href="https://github.com/Yu-HsH/wiki/blob/c2eb95f2c1e8032b1956981684a47862262d1264/docs/agent/CURRENT.md#L1-L13">운영 적용·복구 리허설</a>
+        </nav>
+      </div>
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/wiki.html">황성현 · Wiki Race</a></span><span>2026.12.15</span><span>2 / 3</span></footer>
+    </section>
+
+    <section class="sheet page-three" aria-label="3쪽 · 다인 플레이와 기록 보존">
+      <header class="page-top"><span>황성현 · Wiki Race</span><span>03 · 다인 플레이와 기록 보존</span></header>
+      <div class="sheet-content">
+        <header class="page-heading"><h1>다인 플레이 개선과 업데이트 후 기록 보존</h1></header>
+
+        <section class="operation-case">
+          <h2>4명이 준비할 때 쌓이던 외부 문서 요청</h2>
+          <dl class="reason-list">
+            <div><dt>문제</dt><dd><ul class="copy-points"><li>그룹 준비 버튼 11회 연속 실패</li><li>참가자별 문서 준비로 외부 요청 누적</li></ul></dd></div>
+            <div><dt>수정</dt><dd><ul class="copy-points"><li>불필요한 판본 조회 제거·준비된 문서 재사용</li><li>관전에 필요한 본문 별도 요청</li></ul></dd></div>
+            <div><dt>선택 이유</dt><dd>재시도 대기 처리 추가 전, 요청 감축만으로 정상 진행 여부 확인</dd></div>
+          </dl>
+
+          <div class="request-result">
+            <p class="result-title">같은 시작 문서의 4인 준비 · Wikipedia 요청 수</p>
+            <table class="data-table request-table"><thead><tr><th>조건</th><th>처음 1명</th><th>나머지 3명</th><th>4인 합계</th></tr></thead><tbody><tr><th>수정 전</th><td>61건</td><td>3 × 61건</td><td>244건</td></tr><tr><th>수정 후</th><td>31건</td><td>재사용 · 3 × 0건</td><td>31건</td></tr></tbody></table>
+            <p class="formula">61 + 3 × 61 = 244 <span>→</span> 31 + 3 × 0 = 31</p>
+            <p class="measure-note">2026.09.02 · 실제 함수의 외부 요청 수 계측·4인 환산<br>실제 문서 HTML 1건으로 최초 준비·재사용 조건 비교</p>
+          </div>
+
+          <ul class="operation-results">
+            <li><strong>대기실:</strong> 서로 다른 문서 준비 시 외부 요청 244 → 124건</li>
+            <li><strong>운영 재검증:</strong> 4인 준비 오류 미재현·문서 이동·관전 본문 확인</li>
+            <li>당시 운영 재검증 통과 후 추가 백오프 미도입</li>
+          </ul>
+        </section>
+
+        <section class="preservation-case">
+          <h2>아이템 업데이트 중에도 기존 경기·보상 보존</h2>
+          <dl class="reason-list">
+            <div><dt>범위 결정</dt><dd><ul class="copy-points"><li>기존 운영 DB 변경 보존</li><li>미적용 후보 5개로 수정 범위 제한</li></ul></dd></div>
+            <div><dt>검증 과정</dt><dd>운영 백업을 격리 DB에 복원·기존 사용자·경기·XP·업적 기록 대조</dd></div>
+            <div><dt>실패 확인</dt><dd><ul class="copy-points"><li>중간 실패 후 재시도·완료 후 재실행 확인</li><li>중단 전 기록·기존 보상 유지 검사</li></ul></dd></div>
+          </dl>
+          <div class="xp-result">
+            <p>이미 처리된 XP 요청 <strong>817개 재생</strong></p>
+            <p class="xp-conclusion">추가 지급 <strong>0건</strong> · 기존 원본 기록 보존</p>
+            <p class="measure-note">2026.11.23 · 운영 백업 복원본의 격리 회귀 검증</p>
+          </div>
+        </section>
+
+        <nav class="sources" aria-label="3쪽 근거">
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/docs/ops/CUTOVER-LOG-2026-08-27.md#L647-L669">운영 재검증 기록</a>
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/scripts/wikiSnapshotRequestCount.mjs">외부 요청 수 계산</a>
+          <a href="https://github.com/Yu-HsH/wiki/blob/e16028f4fdf6ab328bd10c7b0c5484f618330054/docs/ops/S5-PR63-CLI-MIGRATION-REHEARSAL-2026-11-23.md#L15-L30">기록·보상 보존 검증</a>
+        </nav>
+      </div>
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/wiki.html">황성현 · Wiki Race</a></span><span>2026.12.15</span><span>3 / 3</span></footer>
+    </section>
+  </main>
+</body>
+</html>

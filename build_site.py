@@ -118,12 +118,11 @@ page('skills.html','기술스택',skills,'skills')
     encoding='utf-8',
 )
 
-wiki=project_hero('Wiki Race','위키백과의 링크를 따라<br>목표 문서에 도달하는 경쟁 웹게임','2026.04–운영 중 · 개인 프로젝트','규칙 기획 · 운영 배포 · 장애 재현·검증','React · Vite · Supabase · PostgreSQL','코드 구현에는 AI를 주로 활용했습니다. 게임 규칙과 변경 범위를 정하고, 운영 배포와 장애 재현·검증을 맡았습니다.',figure('wiki-home.jpg','Wiki Race 실제 홈 화면','싱글 · 1:1 · 그룹 경기를 제공하는 서비스','hero-figure contain'),'<div class="actions">'+ext('https://wiki-dusky-one.vercel.app/','서비스 열기')+ext(WIKI,'코드 보기')+'</div>')
-wiki+=case('4인 경기에서 반복되던 진입 문제', '''<div class="two-col"><figure><p class="number-label">게임 진입 요청 수</p><div class="bar-chart" role="img" aria-label="수정 전 244건, 수정 후 31건"><div class="bar-row"><span>수정 전</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">244</span></div><div class="bar-row"><span>수정 후</span><div class="bar-track"><div class="bar-fill after" style="width:12.7049%"></div></div><span class="bar-value">31</span></div></div><figcaption class="chart-caption">2026.09.02 · 동일한 4인 재현 조건의 요청 수 비교</figcaption></figure><div><p>문서 이동이 7~20초 지연되고 대기실 준비가 실패하는 흐름을 재현해 로그를 수집했습니다.</p><p>AI가 불필요한 조회를 줄이고 저장된 문서 스냅샷을 재사용하도록 수정했습니다.</p><p>4개 브라우저로 같은 경기 흐름을 다시 확인했으며, 해당 검증에서는 502 오류가 관측되지 않았습니다.</p></div></div>''',('장애·재검증 기록',WIKI_LOG))
-wiki+=case('이동 요청과 확정된 경기 결과를 구분', '''<div class="process"><div class="process-item"><h3>플레이어의 요청</h3><p>React 화면에서 문서 이동을 요청합니다.</p></div><div class="process-item"><h3>서버의 판정</h3><p>PostgreSQL RPC에서 요청 ID·상태 버전과 조건을 확인하고 기록합니다.</p></div><div class="process-item"><h3>화면에 반영</h3><p>상태 조회와 Realtime으로 서버가 확정한 결과를 표시합니다.</p></div></div><p class="scope">RLS·권한으로 점수 직접 쓰기를 제한했습니다. AI와 변경·검증 범위를 정리하고, 운영 적용 뒤 로그인 상태의 플레이를 확인했습니다.</p>''',('판정 코드',WIKI+'/blob/main/supabase/migrations/20260814091000_server_authority_rpc_v2.sql'),('권한 설정',WIKI+'/blob/main/supabase/migrations/20260814093000_server_authority_cutover_v2.sql'))
-wiki+=case('사용자가 플레이하는 흐름까지 확인', '''<div class="two-col wide-left">'''+figure('wiki-play.jpg','Wiki Race 기존 문서 탐색 플레이 화면','문서의 링크를 따라 이동하는 기존 플레이 화면','full-shot')+'''<div><p>문서를 탐색하고 목표까지 이동하는 실제 경기 흐름을 기준으로 화면과 규칙을 확인했습니다.</p><p>경쟁이 단조롭다는 의견은 아이템의 사용 시점과 대응 규칙을 정하는 데 반영했습니다.</p><p class="scope">당시 확인한 아이템 규칙과 검증 결과를 아래에 정리했습니다.</p></div></div><div class="details-group"><details><summary>아이템 규칙과 검증 범위</summary><div class="detail-body"><p>랜덤 지급과 경기 중 보급, 최대 2개 보유, 패링·보호의 상호작용을 정했습니다. AI와 구현한 뒤 2026.11.23 격리 검증 보고로 서버 판정을 확인했습니다.</p><p>기능 동작을 확인한 범위이며, 재미의 개선 효과는 측정하지 않았습니다.</p>'''+sources(('기능 검증 기록',WIKI_DB))+'''</div></details><details><summary>DB 변경 전, 기존 경기 기록 보존 확인</summary><div class="detail-body"><p>2026.11.23 운영 백업 복원본의 격리 환경에서 Codex가 적용·실패·재시도를 검증했습니다. 저는 보존 결과와 반복 요청 처리 결과, 남은 운영 적용 조건을 확인했습니다.</p><dl class="result-list" style="margin-top:24px"><div><dt>기존 사용자·경기 기록</dt><dd>원본 기록 보존</dd></div><div><dt>경험치 요청 817개 재처리</dt><dd>추가 지급 0건</dd></div></dl>'''+sources(('격리 검증 기록',WIKI_DB))+'''</div></details></div>''')
-wiki+=next_project('getout.html','GetOut')
-page('wiki.html','Wiki Race',wiki)
+# Keep the approved Wiki page and three-page print source across rebuilds.
+(OUT / 'wiki.html').write_text(
+    (ROOT / 'content/wiki/page.html').read_text(encoding='utf-8'),
+    encoding='utf-8',
+)
 
 # Keep the approved GetOut page as its own source so rebuilds preserve its layout.
 (OUT / 'getout.html').write_text(
