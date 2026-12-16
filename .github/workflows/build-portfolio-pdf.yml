@@ -4,11 +4,13 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "content/profile/**"
       - "content/getout/**"
       - "content/tingle/**"
       - "content/wiki/**"
       - "content/melly/**"
       - "build_site.py"
+      - "scripts/render_profile_pdf.py"
       - "scripts/render_getout_pdf.py"
       - "scripts/render_tingle_pdf.py"
       - "scripts/render_wiki_pdf.py"
@@ -38,8 +40,9 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
       - name: Build canonical portfolio HTML
         run: python build_site.py
-      - name: Render the Tingle, Wiki Race, GetOut and Melly print layouts
+      - name: Render the profile and approved project print layouts
         run: |
+          python scripts/render_profile_pdf.py
           python scripts/render_tingle_pdf.py
           python scripts/render_wiki_pdf.py
           python scripts/render_getout_pdf.py
@@ -50,7 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/*.html docs/Tingle_Portfolio.pdf docs/Wiki_Race_Portfolio.pdf docs/GetOut_Portfolio.pdf docs/Melly_Portfolio.pdf docs/Hwang_Seonghyeon_Web_Portfolio.pdf
+          git add docs/*.html docs/Profile_Skills.pdf docs/Tingle_Portfolio.pdf docs/Wiki_Race_Portfolio.pdf docs/GetOut_Portfolio.pdf docs/Melly_Portfolio.pdf docs/Hwang_Seonghyeon_Web_Portfolio.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Publish combined web portfolio PDF"
             git push origin HEAD:main

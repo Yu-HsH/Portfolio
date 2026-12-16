@@ -28,7 +28,6 @@ TECH_ICONS = {
     'Git': 'git', 'Jira': 'jira', 'Socket.IO': 'socketio',
     'Photon Fusion': 'photonengine',
 }
-LEVEL_NAMES = {3: '구현·검증', 2: '수정·연동', 1: '활용·운영'}
 
 def tech_list(technologies):
     prefix = ''
@@ -41,12 +40,6 @@ def tech_list(technologies):
         image = f'<img src="assets/icons/{icon}.svg" width="28" height="28" alt="" aria-hidden="true">' if icon else ''
         labels.append(f'<span class="tech-label">{image}<span>{escape(name)}</span></span>')
     return prefix + '<span class="tech-list">' + ' '.join(labels) + '</span>'
-
-def skill_level(level):
-    if level is None:
-        return '<span class="skill-level collaboration">협업·검증</span>'
-    bars = ''.join(f'<i class="{ "filled" if part <= level else "" }"></i>' for part in range(1, 4))
-    return f'<span class="skill-level"><span class="level-bars" aria-hidden="true">{bars}</span><span><b>Lv.{level}</b> {LEVEL_NAMES[level]}</span></span>'
 
 def ext(url, text):
     return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{escape(text)}</a>'
@@ -69,11 +62,17 @@ def page(filename, title, body, active='projects'):
     skill_active = 'active' if active == 'skills' else ''
     project_slug = filename.removesuffix('.html')
     body_class = f'project-page project-{project_slug}' if project_slug in {'tingle','wiki','getout','melly','campus'} else ''
+    profile_style = ''
+    profile_download = ''
+    if filename in {'index.html', 'skills.html'}:
+        body_class = 'profile-page'
+        profile_style = '<link rel="stylesheet" href="profile.css">'
+        profile_download = ext(SITE + '/Profile_Skills.pdf', '소개·스킬 PDF')
     html = f'''<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 황성현</title><meta name="description" content="황성현의 게임·웹·IoT 프로젝트와 기술, 구현·운영·검증 경험을 소개합니다."><meta name="theme-color" content="#1c5a43"><link rel="canonical" href="{SITE}/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="technologies.css"><link rel="stylesheet" href="project-backgrounds.css"><script src="site.js" defer></script></head>
-<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="{skill_active}" href="skills.html">기술스택</a><a href="index.html#about">소개</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · 황성현</title><meta name="description" content="황성현의 게임·웹·IoT 프로젝트와 기술, 구현·운영·검증 경험을 소개합니다."><meta name="theme-color" content="#1c5a43"><link rel="canonical" href="{SITE}/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="technologies.css"><link rel="stylesheet" href="project-backgrounds.css">{profile_style}<script src="site.js" defer></script></head>
+<body class="{body_class}"><a class="skip" href="#main">본문으로 이동</a><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">HS</span>황성현</a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">메뉴</button><nav class="nav" id="main-nav" aria-label="주요 메뉴"><a class="{project_active}" href="index.html#projects">프로젝트</a><a class="{skill_active}" href="skills.html">소개·스킬</a><a class="github" href="{GH}" target="_blank" rel="noopener noreferrer">GitHub</a></nav></div></header>
 <main id="main" class="wrap">{body}</main>
-<footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{ext(GH,'GitHub')}{ext(PDF,'PDF 다운로드')}</div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>황성현 · 개발자 포트폴리오</span><div class="footer-links">{profile_download}{ext(GH,'GitHub')}{ext(PDF,'PDF 다운로드')}</div></div></footer>
 <dialog id="lightbox" class="lightbox" aria-label="프로젝트 이미지 크게 보기"><button class="close" type="button" autofocus>닫기</button><img alt=""><p></p></dialog></body></html>'''
     (OUT/filename).write_text(html,encoding='utf-8')
 
@@ -89,28 +88,13 @@ projects = [
     ('getout','GetOut','getout-presentation-cover.png','집주인 1명과 도둑 4명이 금고를 두고 대결하는 온라인 파티게임','Player · Sound · 실기 검증','C# · Unity · Photon Fusion'),
 ]
 tiles=''.join(f'''<a class="project-tile" href="{slug}.html"><div class="project-media {slug}"><img src="assets/{img}" alt="{name} 대표 이미지" loading="lazy"></div><h3>{name}</h3><p>{desc}</p><span class="role">{role}</span><span class="tech">{tech_list(tech)}</span><span class="open">프로젝트 보기</span></a>''' for slug,name,img,desc,role,tech in projects)
-home=f'''<section class="hero"><div class="hero-copy"><div class="hero-main"><h1>황성현</h1><p class="fields">게임 · 웹 · IoT</p></div><p class="intro">키링의 매칭 계산부터 온라인 게임의 상태 관리,<br>개인 웹서비스의 운영까지 경험했습니다.</p><div class="actions"><a class="button" href="#projects">프로젝트 보기</a><a class="text-link" href="skills.html">기술과 사용 경험</a></div></div><img class="portrait" src="assets/portrait.jpg" alt="황성현 프로필 사진" width="204" height="270"></section>
-<section id="projects" class="section"><div class="section-head"><h2>대표 프로젝트</h2><p>구현한 서비스와 문제를 해결한 과정</p></div><div class="project-grid">{tiles}</div></section>
+overview = (ROOT / 'content/profile/overview.html').read_text(encoding='utf-8')
+home = overview + f'''<section id="projects" class="section"><div class="section-head"><h2>대표 프로젝트</h2><p>구현한 서비스와 문제를 해결한 과정</p></div><div class="project-grid">{tiles}</div></section>
 <section class="section"><div class="section-head"><h2>함께 만든 서비스</h2></div><div class="other-projects"><a class="other-row" href="melly.html"><div class="media"><img class="melly-thumb" src="assets/melly-landing.png" alt="Melly 랜딩페이지" width="1440" height="900" loading="lazy"></div><div><h3>Melly</h3><p>팬과 인플루언서를 순서대로 연결하는 1:1 영상 팬미팅</p><p class="role">팀장·PM · 통합 QA · Java 백엔드 수정</p></div><span class="open">프로젝트 보기</span></a><a class="other-row" href="campus.html"><div class="media"><img class="campus-thumb" src="assets/campus-map.jpg" alt="캠퍼스 위치 탐색 지도 화면" loading="lazy"></div><div><h3>캠퍼스 위치 탐색</h3><p>목표 장소를 방문하며 점수를 모으는 Android 게임</p><p class="role">졸업작품 · 앱 구현과 서버 API 연동</p></div><span class="open">프로젝트 보기</span></a></div></section>
-<section id="about" class="section"><div class="skill-invite"><p>사용한 기술과 프로젝트에서 맡은 일을 함께 정리했습니다.</p><a class="text-link" href="skills.html">기술스택 살펴보기</a></div><div class="section-head"><h2>소개</h2></div><div class="about-grid"><div><p>프로젝트에서 기능을 구현하고 연결한 뒤, 로그와 실제 사용 흐름을 보며 동작을 확인해 왔습니다.</p><p>AI 도구와 함께 개발하고 있습니다. 각 프로젝트에는 직접 맡은 작업과 협업 범위를 함께 적었습니다.</p></div><dl class="history"><div><dt>영남대학교</dt><dd>정보통신공학과 · Android 위치 게임 졸업작품</dd></div><div><dt>삼성 청년 SW·AI 아카데미 15기</dt><dd>Java·AI 과정 · 팀 프로젝트</dd></div><div><dt>정보처리기사</dt><dd>2024년 취득</dd></div></dl></div></section>'''
+'''
 page('index.html','개발자 포트폴리오',home)
 
-skill_rows=[
- ('Python · FastAPI',3,'성향 계산 API와 GMS 연동, 설명·질문 생성과 대체 처리를 구성했습니다. 계산 결과를 수치 비교와 테스트로 확인했습니다.','Tingle','tingle.html'),
- ('C# · Unity · Photon Fusion',3,'플레이어 계산과 네트워크 상태를 나누고, 이동 초기화와 씬별 사운드 연결 문제를 수정·검증했습니다.','GetOut','getout.html'),
- ('Java · Android',3,'위치 표시·득점·타이머·순위 조회를 앱에 구현·연결하고, 2인 시연으로 이동과 득점을 확인했습니다.','캠퍼스 위치 탐색','campus.html'),
- ('Spring Boot · Mockito',2,'자막 요청의 예외 처리 코드와 호출 상태를 검사하는 Mockito 기대값을 수정했습니다.','Melly','melly.html'),
- ('Naver Map · Volley · Socket.IO',2,'지도 SDK, 위치·점수·방의 HTTP API, 입퇴장 이벤트를 Android 앱에 연결했습니다.','캠퍼스 위치 탐색','campus.html'),
- ('JavaScript · React · Vite',1,'AI가 주로 구현한 경기 화면과 플레이 흐름을 배포하고, 장애를 재현하며 브라우저에서 동작을 검증했습니다.','Wiki Race','wiki.html'),
- ('Supabase · PostgreSQL',1,'인증·실시간 상태·서버 판정의 변경 범위를 정리하고, 운영 적용과 기록 보존 결과를 확인했습니다.','Wiki Race','wiki.html'),
- ('Git · Jira',None,'변경 내용과 MR을 검토하고, 재현 로그와 이슈를 바탕으로 통합 동작을 확인했습니다.','GetOut · Melly','getout.html'),
-]
-skills='''<header class="skills-head"><h1>기술과 사용 경험</h1><p>프로젝트에서 직접 맡은 작업 범위를 기준으로<br>기술별 경험 수준을 정리했습니다.</p></header><div class="skill-legend" aria-label="경험 수준 기준"><div><strong>Lv.3 구현·검증</strong><span>담당 기능을 만들고 동작 확인</span></div><div><strong>Lv.2 수정·연동</strong><span>기존 코드 수정 또는 외부 기능 연결</span></div><div><strong>Lv.1 활용·운영</strong><span>서비스에 활용하고 운영 결과 확인</span></div></div><div class="skill-table-head" aria-hidden="true"><span>기술 · 경험 수준</span><span>실제로 한 일</span><span>프로젝트</span></div><div class="skill-rows">'''
-for tech,level,work,proj,url in skill_rows:
-    link=(f'<span><a href="getout.html">GetOut</a><br><a href="melly.html">Melly</a></span>' if proj=='GetOut · Melly' else f'<a href="{url}">{proj}</a>')
-    skills+=f'<section class="skill-row"><div class="skill-tech"><h2>{tech_list(tech)}</h2>{skill_level(level)}</div><p>{work}</p>{link}</section>'
-skills+='''</div><p class="skills-note">AI 도구와 협업하며 개발했습니다. 레벨은 각 프로젝트에서 맡은 구현·수정·운영 범위를 기준으로 표시했습니다. Git·Jira는 협업과 검증에 사용한 도구로 따로 표시했습니다.</p><div class="skill-cross"><h2>실제 작업으로 이어서 보기</h2><a class="button" href="index.html#projects">프로젝트 목록</a></div>'''
-page('skills.html','기술스택',skills,'skills')
+page('skills.html','자기소개와 기술 경험',overview,'skills')
 
 # Keep the approved survey -> matching -> explanation sequence as canonical source.
 (OUT / 'tingle.html').write_text(

@@ -3,7 +3,7 @@
 2026-12-16에 원본 커밋과 Jira 기록을 대조해 정리한 Melly 페이지입니다.
 
 - `page.html`: 웹 페이지 원본. `build_site.py`가 `docs/melly.html`로 복사합니다.
-- `print.html`, `print.css`: 1쪽 인쇄 원본. 두 사례가 같은 페이지에서 끝나도록 구성합니다.
+- `print.html`, `print.css`: 2쪽 인쇄 원본.
 - `evidence.md`: 사례별 근거와 표현 범위.
 - `../../docs/melly.css`, `../../docs/melly.js`: 반응형 웹 스타일과 이미지 확대.
 - `../../docs/assets/melly/`: 한국어 웹 폰트와 라이선스.
@@ -16,9 +16,7 @@ python scripts/render_melly_pdf.py
 python export_portfolio_pdf.py --replace-approved-sections
 ```
 
-전용 PDF는 `docs/Melly_Portfolio.pdf`에 생성합니다. 통합본은 기존 프로젝트 순서와 책갈피를 유지하고 Melly 부분을 1쪽으로 교체합니다. GitHub Actions 전체 생성에도 같은 전용 인쇄 원본을 사용합니다. 렌더러와 통합 생성기는 Melly가 정확히 1쪽인지 검사합니다.
-
-웹은 서비스·담당 역할과 두 사례를 한 페이지 분량으로 묶습니다. 넓은 화면에서는 두 사례를 나란히, 작은 화면에서는 순서대로 배치합니다. 고정 높이나 내용 숨김으로 분량을 제한하지 않습니다.
+전용 PDF는 `docs/Melly_Portfolio.pdf`에 생성합니다. 통합본은 기존 프로젝트 순서와 책갈피를 유지하고 Melly 부분을 2쪽으로 교체합니다. GitHub Actions 전체 생성에도 같은 전용 인쇄 원본을 사용합니다.
 
 ## 편집 원칙
 

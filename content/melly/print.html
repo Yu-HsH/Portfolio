@@ -7,43 +7,108 @@
   <link rel="stylesheet" href="print.css">
 </head>
 <body>
-  <main class="sheet">
-    <header class="page-top"><span>황성현 · 팀 프로젝트</span><span>2026.07–08 · 6인 팀</span></header>
-    <section class="project-intro" aria-labelledby="project-title">
-      <div>
-        <h1 id="project-title">Melly</h1>
-        <p class="project-lead">팬을 차례대로 연결하는<br>1:1 영상 팬미팅</p>
-        <p class="service-flow">매니저의 팬 호출 → 팬·인플루언서 통화<br>→ 다음 팬 전환</p>
-        <p class="team-stack">팀 기술 · React · Spring Boot · Redis · LiveKit</p>
+  <main>
+    <section class="sheet page-one" aria-label="1쪽 · 서비스와 예외 처리">
+      <header class="page-top"><span>황성현 · 팀 프로젝트</span><span>01 · 서비스와 예외 처리</span></header>
+      <div class="sheet-content">
+        <header class="project-heading">
+          <div><h1>Melly</h1><p class="project-lead">팬과 인플루언서를 순서대로 연결하는<br>1:1 영상 팬미팅 서비스</p></div>
+          <p class="project-facts">2026.07–08<br>6인 팀</p>
+        </header>
+
+        <div class="ownership">
+          <p><strong>담당</strong> 팀장·PM · 통합 QA · Java 백엔드 수정</p>
+          <p class="support"><strong>직접 수정</strong> 자막 준비 요청의 예외 처리 · Mockito 검사 항목</p>
+        </div>
+
+        <div class="service-intro">
+          <div>
+            <h2>대기부터 다음 팬 연결까지</h2>
+            <ol class="service-flow">
+              <li>매니저가 대기 중인 팬 호출</li>
+              <li>팬·인플루언서의 1:1 영상통화</li>
+              <li>현재 팬 종료 후 다음 팬으로 전환</li>
+            </ol>
+            <p class="team-stack"><strong>팀 기술</strong> React · Spring Boot<br>Redis · LiveKit</p>
+          </div>
+          <figure class="landing-figure">
+            <img src="../../docs/assets/melly-landing.png" alt="Melly의 영상 팬미팅 서비스 랜딩페이지">
+            <figcaption>팀 서비스의 랜딩페이지</figcaption>
+          </figure>
+        </div>
+
+        <section class="case subtitle-case">
+          <h2>자막 준비 실패에도 팬 호출 결과 유지</h2>
+          <dl class="reason-list">
+            <div><dt>문제</dt><dd>팬 호출 중 자막 AI 배치·준비 요청의 실패가 호출 전체로 전파</dd></div>
+            <div><dt>판단</dt><dd><ul><li>부가 기능인 자막 준비와 팬 호출의 실패 범위 분리</li><li>자막 준비 실패로 참가자 호출 결과가 취소되지 않도록 변경</li></ul></dd></div>
+            <div><dt>내 수정</dt><dd>자막 요청 내부에서 <span class="code">RuntimeException</span> 처리·경고 로그 기록</dd></div>
+          </dl>
+
+          <div class="criteria-box">
+            <h3>예외 처리 코드·Mockito 검사 기준 변경</h3>
+            <table class="criteria-table">
+              <thead><tr><th scope="col">대상</th><th scope="col">수정한 처리·검사 기준</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">자막 준비 실패</th><td>예외 전파 → 경고 로그</td></tr>
+                <tr><th scope="row">팬 호출 결과</th><td>롤백 기대 → 호출 응답·세션 ID 반환 기대</td></tr>
+                <tr><th scope="row">호출 상태</th><td><span class="code">CALLED</span> 상태·호출 횟수 유지</td></tr>
+                <tr><th scope="row">Redis 호출 선점</th><td>선점 해제 기대 → <span class="code">releaseClaim</span> 미호출 검사</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="scope-list"><li>예외 처리와 Mockito 검사 항목 변경 확인</li></ul>
+        </section>
+
+        <nav class="sources" aria-label="1쪽 근거">
+          <a href="https://lab.ssafy.com/s15-webmobile1-sub1/S15P11E106/-/commit/422d2a027e0b5bfc9e07851b8e7ea408afba9224">자막 요청·검사 기준 수정 커밋</a>
+        </nav>
       </div>
-      <figure class="landing-figure"><img src="../../docs/assets/melly-landing.png" alt="팬과 인플루언서의 만남을 소개하는 Melly 랜딩페이지"></figure>
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/melly.html">황성현 · Melly</a></span><span>2026.12.16</span><span>1 / 2</span></footer>
     </section>
-    <ul class="ownership">
-      <li><strong>담당</strong> 팀장·PM · 통합 QA · Java 백엔드 수정</li>
-      <li><strong>직접 수정</strong> 자막 준비 요청의 예외 처리·Mockito 검사 항목</li>
-    </ul>
-    <section class="case" aria-labelledby="subtitle-title">
-      <header class="case-heading"><p class="eyebrow">01 · Java 백엔드 직접 수정</p><h2 id="subtitle-title">자막 실패가 팬 호출을 막지 않도록</h2></header>
-      <dl class="reason-list">
-        <div><dt>문제</dt><dd>팬 호출 중 자막 에이전트 준비 요청의 예외가 호출 실패로 전파</dd></div>
-        <div><dt>선택 이유</dt><dd>부가 기능인 자막 준비가 실패해도 팬 호출을 계속하도록 오류 처리 범위 분리</dd></div>
-        <div><dt>내 수정</dt><dd>자막 요청 예외를 경고 로그로 남기고 호출 응답·상태를 유지하도록 변경</dd></div>
-        <div><dt>검사 기준</dt><dd>호출 실패·선점 해제 기대 → 호출 응답·세션 ID·<span class="code">CALLED</span> 상태·호출 횟수·선점 유지 검사</dd></div>
-      </dl>
-      <nav class="sources" aria-label="자막 사례 근거"><a href="https://lab.ssafy.com/s15-webmobile1-sub1/S15P11E106/-/commit/422d2a027e0b5bfc9e07851b8e7ea408afba9224">예외 처리·검사 항목 수정 커밋 ↗</a></nav>
+
+    <section class="sheet page-two" aria-label="2쪽 · 종료 흐름 조사와 통합 QA">
+      <header class="page-top"><span>황성현 · Melly</span><span>02 · 종료 흐름 조사와 통합 QA</span></header>
+      <div class="sheet-content">
+        <header class="page-heading"><h1>통화 종료 후<br>인플루언서 이탈 원인 추적</h1></header>
+
+        <figure class="call-figure">
+          <img src="../../docs/assets/melly-call.jpg" alt="자막과 통화 종료 버튼이 보이는 Melly 팀 영상통화 시연 화면">
+          <figcaption>팀의 실제 영상통화 시연 · 자막·통화 종료 UI</figcaption>
+        </figure>
+
+        <section class="case investigation-case">
+          <dl class="reason-list">
+            <div><dt>재현</dt><dd>배포 환경의 통화 종료 흐름에서 인플루언서 URL이 마이페이지로 전환</dd></div>
+            <div><dt>조사</dt><dd><ul><li>역할 구분 없는 종료 처리에서 연결 해제·화면 이동 확인</li><li>공유 통화방에서 현재 팬은 나가고, 인플루언서는 남아야 하는 조건 대조</li></ul></dd></div>
+            <div><dt>내 역할</dt><dd>증상 재현·원인 범위 조사·수정 코드를 기존 이슈와 대조</dd></div>
+          </dl>
+
+          <div class="review-box">
+            <h2>동료가 수정한 코드를 조사 내용과 대조</h2>
+            <table class="review-table">
+              <thead><tr><th scope="col">수정 항목</th><th scope="col">대조한 내용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">호스트 연결 유지</th><td>역할별 종료 분기에서 인플루언서 연결 유지</td></tr>
+                <tr><th scope="row">실패 세션 종료</th><td><span class="code">FAILED</span>를 포함한 종료 조건</td></tr>
+                <tr><th scope="row">다음 팬 UI</th><td>다음 팬 전환 화면·종료 후 대기실 이동 경로</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="result-strip">
+            <p><strong>확인 범위</strong> 호스트 연결 유지·실패 세션 종료·다음 팬 UI의<br>3개 수정 항목 코드 대조</p>
+          </div>
+          <ul class="scope-list"><li>화면 이탈 수정과 대기열 데이터 조사 이슈 분리</li></ul>
+        </section>
+
+        <nav class="sources" aria-label="2쪽 근거">
+          <a href="https://ssafy.atlassian.net/browse/S15P11E106-363">통화 종료·이동 경로 조사</a>
+          <a href="https://ssafy.atlassian.net/browse/S15P11E106-367">대기열 데이터 조사</a>
+        </nav>
+      </div>
+      <footer class="page-footer"><span><a href="https://yu-hsh.github.io/Portfolio/melly.html">황성현 · Melly</a></span><span>2026.12.16</span><span>2 / 2</span></footer>
     </section>
-    <section class="case" aria-labelledby="handoff-title">
-      <header class="case-heading"><p class="eyebrow">02 · 통합 QA · 재현·조사·수정 검토</p><h2 id="handoff-title">통화 종료 후 인플루언서 이탈 추적</h2></header>
-      <dl class="reason-list">
-        <div><dt>재현</dt><dd>통화 종료 후 인플루언서가 통화방을 나가고 마이페이지로 이동하는 현상 확인</dd></div>
-        <div><dt>원인 조사</dt><dd>역할 구분 없이 연결 해제·화면 이동을 실행하는 공통 종료 처리 확인</dd></div>
-        <div><dt>수정 방향</dt><dd>공유 통화방을 유지하며 현재 팬만 교체하도록 역할별 종료 분기</dd></div>
-        <div><dt>내 역할</dt><dd>현상 재현·원인 범위 조사 후 동료가 수정한 코드 검토</dd></div>
-        <div><dt>확인</dt><dd>호스트 연결 유지·실패 세션 종료·다음 팬 UI의 3개 수정 항목 코드 대조</dd></div>
-      </dl>
-      <nav class="sources" aria-label="통화 전환 사례 근거"><a href="https://ssafy.atlassian.net/browse/S15P11E106-363">현상 재현·수정 코드 대조 기록 ↗</a></nav>
-    </section>
-    <footer class="page-footer"><a href="https://yu-hsh.github.io/Portfolio/melly.html">황성현 · Melly 웹 포트폴리오</a><a href="https://github.com/Yu-HsH/Portfolio/blob/main/content/melly/evidence.md">사례 근거와 확인 범위</a><span>1 / 1</span></footer>
   </main>
 </body>
 </html>
