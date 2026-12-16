@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Melly print layout as a separate two-page PDF."""
+"""Render the Melly print layout as a separate one-page PDF."""
 from pathlib import Path
 
 from pypdf import PdfReader
@@ -16,8 +16,8 @@ def main():
     try:
         HTML(filename=str(SOURCE)).write_pdf(candidate, pdf_tags=True)
         pages = len(PdfReader(str(candidate)).pages)
-        if pages != 2:
-            raise RuntimeError(f"The Melly layout must remain two pages; got {pages}")
+        if pages != 1:
+            raise RuntimeError(f"The Melly layout must remain one page; got {pages}")
         candidate.replace(OUTPUT)
     finally:
         candidate.unlink(missing_ok=True)

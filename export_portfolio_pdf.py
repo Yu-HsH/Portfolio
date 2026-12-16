@@ -14,7 +14,7 @@ APPROVED_PDFS = {
     "tingle.html": (DOCS / "Tingle_Portfolio.pdf", 2),
     "wiki.html": (DOCS / "Wiki_Race_Portfolio.pdf", 3),
     "getout.html": (DOCS / "GetOut_Portfolio.pdf", 2),
-    "melly.html": (DOCS / "Melly_Portfolio.pdf", 2),
+    "melly.html": (DOCS / "Melly_Portfolio.pdf", 1),
 }
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
