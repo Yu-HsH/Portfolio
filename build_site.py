@@ -130,12 +130,11 @@ page('skills.html','기술스택',skills,'skills')
     encoding='utf-8',
 )
 
-melly=project_hero('Melly','팬과 인플루언서를 순서대로 연결하는<br>1:1 영상 팬미팅 서비스','2026.07–08 · 6인 팀','팀장·PM · 통합 QA · Java 백엔드 수정','팀 기술: React · Spring Boot · Redis · LiveKit','화면·대기열·호출 전환·영상 통화가 이어지는 흐름을 확인했습니다. 자막 AI 요청의 Java 예외 처리와 Mockito 검사 항목을 직접 수정했습니다.',figure('melly-landing.png','Melly 랜딩페이지','Melly 랜딩페이지','hero-figure cover-art'))
-melly+=case('자막 오류가 통화 호출을 깨뜨리지 않도록', '''<div class="two-col"><div><p>자막 요청에서 발생하는 <span class="code-name">RuntimeException</span>은 경고 로그로 남기고, 통화 호출 상태는 유지하도록 수정했습니다.</p><p>호출 응답·통화 세션 ID, CALLED 상태·호출 횟수, Redis 호출 선점에 대한 Mockito 기대값을 함께 변경했습니다.</p></div><dl class="result-list"><div><dt>자막 요청 예외</dt><dd>경고 로그</dd></div><div><dt>호출 응답·세션 ID</dt><dd>유지</dd></div><div><dt>호출 상태·횟수</dt><dd>유지</dd></div><div><dt>Redis 호출 선점</dt><dd>releaseClaim 호출하지 않음</dd></div></dl></div><p class="scope">이 사례는 예외 처리 코드와 Mockito 검사 항목의 변경까지 확인했습니다.</p>''',('수정 커밋',MELLY_COMMIT))
-melly+=case('통화 종료부터 다음 호출까지 추적', '''<div class="process"><div class="process-item"><h3>통화 종료</h3><p>종료 후 인플루언서가 마이페이지로 이동</p></div><div class="process-item"><h3>연결 해제 알림</h3><p>종료 처리와 webhook의 흐름을 대조</p></div><div class="process-item"><h3>다음 팬 연결 실패</h3><p>다음 팬이 NO_SHOW로 처리되는 이슈 확인</p></div></div><p class="scope">종료 처리·연결 해제부터 다음 팬의 연결 실패까지 재현·조사했습니다. 동료가 종료 분기와 이동 경로를 수정했고, 저는 수정 코드를 기존 이슈와 대조했습니다.</p>''',('통화 종료 이슈',JIRA+'S15P11E106-363'))
-melly+=case('영상 통화 시연 화면',figure('melly-call.jpg','Melly 팀 영상 통화 시연 화면','팀의 실제 영상 통화 시연 화면','full-shot'))
-melly+=next_project('campus.html','캠퍼스 위치 탐색')
-page('melly.html','Melly',melly)
+# Keep the reviewed Melly cases and dedicated print source across rebuilds.
+(OUT / 'melly.html').write_text(
+    (ROOT / 'content/melly/page.html').read_text(encoding='utf-8'),
+    encoding='utf-8',
+)
 
 campus_media='<figure><div class="phone-pair">'+zoom('campus-map.jpg','캠퍼스 위치 탐색의 실제 지도 화면')+zoom('campus-room.jpg','캠퍼스 위치 탐색의 실제 방 화면')+'</div><figcaption class="chart-caption">실제 Android 앱의 지도와 방 화면</figcaption></figure>'
 campus=project_hero('캠퍼스 위치 탐색','목표 장소를 방문하며 점수를 모으고,<br>5분 뒤 순위를 확인하는 Android 게임','2023.09–2024.06 · 2인 졸업작품','Android 앱 · 서버 API 연동','Java · Naver Map · Volley · HTTP · Socket.IO','AI 코드를 검증·수정하며 앱과 API 연동을 주도했습니다. 팀원은 장소 데이터 관리와 테스트를 맡았습니다.',campus_media)

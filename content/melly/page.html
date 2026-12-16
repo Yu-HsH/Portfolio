@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melly · 황성현 포트폴리오</title>
+  <meta name="description" content="1:1 영상 팬미팅 Melly에서 맡은 통합 QA, Java 예외 처리, 문제 재현과 수정 코드 검토 경험">
+  <meta name="theme-color" content="#164b3b">
+  <link rel="canonical" href="https://yu-hsh.github.io/Portfolio/melly.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="melly.css">
+  <script src="melly.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="identity" href="index.html#projects">황성현 <span>개발 포트폴리오</span></a>
+      <nav class="header-nav" aria-label="페이지 메뉴">
+        <a href="#subtitle">자막 준비</a><a href="#handoff">다음 팬 전환</a>
+        <a class="button" href="Melly_Portfolio.pdf" target="_blank" rel="noopener noreferrer">PDF 보기</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero-surface">
+      <section class="container hero" aria-labelledby="project-title">
+        <div>
+          <p class="eyebrow">2026.07–08 · 6인 팀 프로젝트</p>
+          <h1 id="project-title">Melly</h1>
+          <p class="hero-lead">팬을 순서대로 연결하는<br>1:1 영상 팬미팅 서비스</p>
+          <ul class="hero-summary">
+            <li>매니저의 대기열 관리와 팬 호출</li>
+            <li>팬·인플루언서의 영상 통화와 실시간 자막</li>
+            <li>현재 통화 종료 후 다음 팬으로 전환</li>
+          </ul>
+          <p class="stack">팀 기술 · React · Spring Boot · Redis · LiveKit</p>
+        </div>
+        <figure class="hero-media">
+          <button class="image-button" type="button" data-image="assets/melly-landing.png" data-caption="Melly 랜딩페이지" aria-label="Melly 랜딩페이지 크게 보기"><img src="assets/melly-landing.png" alt="팬과 인플루언서의 만남을 소개하는 Melly 랜딩페이지" width="1440" height="900"></button>
+          <figcaption>팬·인플루언서·매니저가 함께 사용하는 서비스</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="container ownership" aria-labelledby="ownership-title">
+      <h2 id="ownership-title">내가 맡은 일</h2>
+      <div class="role-grid">
+        <article><h3>Java 백엔드 수정</h3><ul><li>자막 준비 요청의 예외 처리</li><li>Mockito 검사 항목 수정</li></ul></article>
+        <article><h3>통합 QA</h3><ul><li>역할별 사용자 흐름 재현</li><li>화면 이동·서버 상태 대조</li></ul></article>
+        <article><h3>팀장·PM</h3><ul><li>문제 현상·검증 범위 이슈화</li><li>담당자의 수정 내용 검토</li></ul></article>
+      </div>
+      <ol class="service-flow" aria-label="팬미팅의 진행 순서">
+        <li><strong>대기·호출</strong><span>매니저가 대기 중인 팬 호출</span></li>
+        <li><strong>영상 통화</strong><span>팬·인플루언서 연결 · 자막 표시</span></li>
+        <li><strong>차례 전환</strong><span>현재 팬 종료 · 다음 팬 연결</span></li>
+      </ol>
+    </section>
+
+    <section id="subtitle" class="section tinted" aria-labelledby="subtitle-title">
+      <div class="container">
+        <header class="section-heading"><p class="eyebrow">Java 백엔드 · 직접 수정</p><h2 id="subtitle-title">자막 준비 실패가 팬 호출을 막지 않도록</h2></header>
+        <div class="case-layout">
+          <dl class="reason-list">
+            <div><dt>문제</dt><dd>팬 호출 중 자막 에이전트 준비 요청의 예외가 호출 실패로 전파</dd></div>
+            <div><dt>판단</dt><dd>부가 기능의 준비 실패가 팬 호출 전체를 취소하지 않도록 처리 범위 구분</dd></div>
+            <div><dt>수정</dt><dd><ul><li>자막 요청 구간에서 <code>RuntimeException</code> 처리</li><li>경고 로그를 남기고 호출 응답·상태 유지</li></ul></dd></div>
+            <div><dt>검사</dt><dd>Mockito의 예외 발생 기대를 호출 응답·상태 유지 검사로 변경</dd></div>
+          </dl>
+          <figure class="case-media">
+            <button class="image-button" type="button" data-image="assets/melly-call.jpg" data-caption="Melly 팀 영상 통화 시연 화면 · 자막 표시와 통화 종료 UI" aria-label="영상 통화와 자막 화면 크게 보기"><img src="assets/melly-call.jpg" alt="실제 Melly 영상 통화 화면의 자막 토글, 자막 문구, 통화 종료 버튼" width="2048" height="1156" loading="lazy"></button>
+            <figcaption>팀 시연 화면 · 영상 통화와 자막 표시</figcaption>
+          </figure>
+        </div>
+        <div class="comparison">
+          <h3>코드와 테스트에서 바꾼 처리 기준</h3>
+          <table class="data-table">
+            <thead><tr><th scope="col">항목</th><th scope="col">기존</th><th scope="col">수정 후</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">자막 준비 실패</th><td>호출 단계로 예외 전파</td><td>자막 요청 구간에서 경고 로그</td></tr>
+              <tr><th scope="row">호출 결과</th><td>호출 실패·롤백 기대</td><td>호출 응답·통화 세션 ID 반환 기대</td></tr>
+              <tr><th scope="row">Redis 호출 선점</th><td>선점 해제 호출 기대</td><td>선점 해제 미호출 기대</td></tr>
+            </tbody>
+          </table>
+          <ul class="check-points"><li>응답·엔티티의 <code>CALLED</code> 상태와 호출 횟수 1회 유지 검사 추가</li><li>확인 자료: 예외 처리 구현과 Mockito 테스트 코드 변경</li></ul>
+        </div>
+        <nav class="source-line" aria-label="자막 사례 근거"><a href="https://lab.ssafy.com/s15-webmobile1-sub1/S15P11E106/-/commit/422d2a027e0b5bfc9e07851b8e7ea408afba9224" target="_blank" rel="noopener noreferrer">예외 처리·검사 항목 수정 커밋</a><a href="https://lab.ssafy.com/s15-webmobile1-sub1/S15P11E106/-/merge_requests/54" target="_blank" rel="noopener noreferrer">관련 MR</a></nav>
+      </div>
+    </section>
+
+    <section id="handoff" class="section" aria-labelledby="handoff-title">
+      <div class="container">
+        <header class="section-heading"><p class="eyebrow">통합 QA · 재현·조사·수정 검토</p><h2 id="handoff-title">다음 팬 전환 중 인플루언서가 나가는 문제</h2></header>
+        <div class="case-layout">
+          <dl class="reason-list">
+            <div><dt>문제</dt><dd>통화 종료 후 인플루언서가 통화방을 나가고 마이페이지로 이동</dd></div>
+            <div><dt>추적</dt><dd><ul><li>실제 주소 변경으로 화면 이동 경로 확인</li><li>공유 통화방의 호스트 유지·팬 교체 구조와 대조</li></ul></dd></div>
+            <div><dt>원인</dt><dd>팬·인플루언서 구분 없이 연결 해제와 화면 이동을 실행하는 공통 종료 처리</dd></div>
+            <div><dt>수정 방향</dt><dd>공유 통화방은 유지하고 현재 팬만 교체하도록 역할별 종료 분기</dd></div>
+            <div><dt>내 역할</dt><dd>현상 재현·원인 범위 조사 · 담당자의 종료 분기·이동 경로 수정 대조</dd></div>
+          </dl>
+          <div>
+            <figure class="case-media queue-media">
+              <button class="image-button" type="button" data-image="assets/melly-queue.jpg" data-caption="Melly 매니저 화면 · 대기열 상태와 팬 호출" aria-label="대기열과 팬 호출 화면 크게 보기"><img src="assets/melly-queue.jpg" alt="대기·호출됨·완료·노쇼 상태와 팬 호출 버튼을 보여주는 Melly 매니저 화면" width="2048" height="1298" loading="lazy"></button>
+              <figcaption>매니저 화면 · 팬 호출과 대기열 상태</figcaption>
+            </figure>
+            <div class="choice-note"><strong>선택 이유</strong><ul><li>인플루언서가 남는 기존 공유 통화방 구조 유지</li><li>팬의 종료와 인플루언서의 다음 차례 대기를 구분</li></ul></div>
+          </div>
+        </div>
+        <div class="review-result">
+          <h3>수정 코드에서 대조한 3개 항목</h3>
+          <dl class="review-grid">
+            <div><dt>호스트 연결 유지</dt><dd>인플루언서는 통화 종료 시 연결 해제·화면 이동을 건너뛰도록 분기</dd></div>
+            <div><dt>실패 세션 종료</dt><dd>종료 상태 또는 종료 시각으로 판정해 실패한 연결도 종료 처리</dd></div>
+            <div><dt>다음 팬 전환 UI</dt><dd>인플루언서 화면의 다음 팬 전환 기능 확인</dd></div>
+          </dl>
+        </div>
+        <div class="qa-note"><h3>화면 수정과 데이터 조사를 나눠 추적</h3><ul><li>화면 이탈 문제는 역할별 종료 처리 이슈로 관리</li><li>다음 팬의 연결 실패·노쇼 판정 가능성은 별도 데이터 조사로 분리</li></ul></div>
+        <nav class="source-line" aria-label="통화 전환 사례 근거"><a href="https://ssafy.atlassian.net/browse/S15P11E106-363" target="_blank" rel="noopener noreferrer">화면 이탈·수정 코드 대조 기록</a><a href="https://ssafy.atlassian.net/browse/S15P11E106-367" target="_blank" rel="noopener noreferrer">후속 대기열 데이터 조사</a></nav>
+      </div>
+    </section>
+
+    <section class="container evidence-section" aria-label="근거와 포트폴리오 이동">
+      <details>
+        <summary>기술 세부 내용과 확인 범위</summary>
+        <div class="evidence-grid">
+          <div><h3>자막 준비 요청</h3><ul><li><code>QueueCommandService.dispatchSubtitleAgent()</code>의 예외 처리 변경</li><li>Mockito에서 호출 응답·세션 ID·상태·횟수와 선점 유지 검사</li><li>확인 범위: 구현·테스트 코드의 변경</li><li>해당 기록에 테스트 실행 결과·실제 통화 재검증 결과는 없음</li></ul></div>
+          <div><h3>다음 팬 전환</h3><ul><li>확인된 현상: 인플루언서의 연결 해제·마이페이지 이동</li><li>조사 가설: 호스트 이탈 이후 연결 시간 초과·노쇼 오판정 가능성</li><li>확인 결과: 호스트 유지·실패 세션 종료·다음 팬 UI의 수정 코드 대조</li><li>팬 3명 연속 통화는 완료 조건으로 기록 · 실행 결과는 미확인</li></ul></div>
+        </div>
+      </details>
+      <nav class="download-row" aria-label="포트폴리오 자료"><a class="button" href="Melly_Portfolio.pdf" download>Melly PDF · 2쪽</a><a href="Hwang_Seonghyeon_Web_Portfolio.pdf" target="_blank" rel="noopener noreferrer">통합 PDF</a><a href="index.html#projects">전체 포트폴리오</a><a href="campus.html">다음 프로젝트 · 캠퍼스 위치 탐색</a></nav>
+    </section>
+  </main>
+  <footer class="container page-footer"><span>황성현 · Melly</span><span>기록 검토 2026.12.16</span><a href="#main">처음으로</a></footer>
+  <dialog class="image-dialog" aria-label="프로젝트 이미지 크게 보기"><button class="dialog-close" type="button" autofocus>닫기</button><figure><img id="large-image" alt=""><figcaption id="image-caption"></figcaption></figure></dialog>
+</body>
+</html>

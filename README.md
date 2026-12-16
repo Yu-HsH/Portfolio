@@ -60,7 +60,7 @@ GitHub Pages 게시 경로는 `main` 브랜치의 `/docs`입니다.
 
 [통합 PDF 다운로드](https://yu-hsh.github.io/Portfolio/Hwang_Seonghyeon_Web_Portfolio.pdf) · `docs/Hwang_Seonghyeon_Web_Portfolio.pdf`
 
-`export_portfolio_pdf.py`와 GitHub Actions를 이용해 웹사이트 7개 화면을 차례대로 PDF로 연결합니다. Tingle 2쪽·Wiki Race 3쪽·GetOut 2쪽은 각각 `content/<프로젝트>/print.html`과 `print.css`로 만든 전용 레이아웃을 삽입하고, 나머지 화면은 기존 방식으로 출력합니다. PDF 목차 북마크가 포함되어 있으며, 동영상은 클릭 가능한 미리보기 이미지와 웹 원본 링크로 표시됩니다.
+`export_portfolio_pdf.py`와 GitHub Actions를 이용해 웹사이트 7개 화면을 차례대로 PDF로 연결합니다. Tingle 2쪽·Wiki Race 3쪽·GetOut 2쪽·Melly 2쪽은 각각 `content/<프로젝트>/print.html`과 `print.css`로 만든 전용 레이아웃을 삽입하고, 나머지 화면은 기존 방식으로 출력합니다. PDF 목차 북마크가 포함되어 있으며, 동영상은 클릭 가능한 미리보기 이미지와 웹 원본 링크로 표시됩니다.
 
 전용 PDF는 다음 명령으로 생성합니다. Python 의존성은 `weasyprint==70.0`, `pypdf`이며 Noto Sans CJK KR 폰트를 사용합니다.
 
@@ -68,12 +68,13 @@ GitHub Pages 게시 경로는 `main` 브랜치의 `/docs`입니다.
 python scripts/render_tingle_pdf.py
 python scripts/render_wiki_pdf.py
 python scripts/render_getout_pdf.py
+python scripts/render_melly_pdf.py
 python export_portfolio_pdf.py
 ```
 
-[Tingle PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Tingle_Portfolio.pdf) · [Wiki Race PDF 3쪽 보기](https://yu-hsh.github.io/Portfolio/Wiki_Race_Portfolio.pdf) · [GetOut PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/GetOut_Portfolio.pdf)
+[Tingle PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Tingle_Portfolio.pdf) · [Wiki Race PDF 3쪽 보기](https://yu-hsh.github.io/Portfolio/Wiki_Race_Portfolio.pdf) · [GetOut PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/GetOut_Portfolio.pdf) · [Melly PDF 2쪽 보기](https://yu-hsh.github.io/Portfolio/Melly_Portfolio.pdf)
 
-Tingle·Wiki Race·GetOut의 인쇄 원본만 바뀌었을 때는 기존 통합 PDF의 해당 구간만 교체할 수 있습니다. 이 명령은 기존 PDF의 프로젝트 책갈피로 구간을 찾아 나머지 페이지와 링크를 보존합니다. 다른 프로젝트의 내용도 바뀌었다면 위의 전체 생성 명령을 사용합니다.
+Tingle·Wiki Race·GetOut·Melly의 인쇄 원본만 바뀌었을 때는 기존 통합 PDF의 해당 구간만 교체할 수 있습니다. 이 명령은 기존 PDF의 프로젝트 책갈피로 구간을 찾아 나머지 페이지와 링크를 보존합니다. 다른 프로젝트의 내용도 바뀌었다면 위의 전체 생성 명령을 사용합니다.
 
 ```sh
 python export_portfolio_pdf.py --replace-approved-sections
@@ -84,3 +85,5 @@ python export_portfolio_pdf.py --replace-approved-sections
 2026-12-14에 확정한 Tingle v5도 원래 페이지에 통합했습니다. 설문 질문·점수 예시를 먼저 보여 준 뒤 양방향 매칭과 AI 설명으로 이어지며, 전용 2쪽 구성은 통합 PDF에서도 유지합니다. 두 프로젝트의 웹 페이지에는 이전에 선택한 배경 이미지를 다시 적용했습니다.
 
 2026-12-16에 확정한 Wiki Race 개조식 원고를 기존 `wiki.html`과 통합 PDF에 반영했습니다. 게임 소개·담당 역할·기능 선택·성능 개선·운영 검증을 3쪽으로 구성하며, 승인한 수치와 조건, 대표·배경 이미지와 아이템 이미지를 유지했습니다. 전용 PDF 생성과 GitHub Actions에도 Wiki Race를 등록해 이후 빌드에서 같은 구성을 사용합니다.
+
+2026-12-16에 Melly 원본 커밋과 Jira 이슈를 대조해 사례를 개조식으로 정리했습니다. 자막 준비 요청의 실패 격리와 인플루언서 종료 흐름의 재현·수정 코드 대조를 중심으로 웹 페이지와 전용 2쪽 PDF를 구성했습니다. Mockito 검사 기준과 코드 대조 범위를 명시하고, NO_SHOW 연쇄는 조사 가설로 구분했습니다.

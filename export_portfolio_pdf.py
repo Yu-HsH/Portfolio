@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine portfolio pages with the approved Tingle, Wiki Race and GetOut layouts."""
+"""Combine portfolio pages with dedicated Tingle, Wiki Race, GetOut and Melly layouts."""
 import argparse
 import io
 import http.server
@@ -14,6 +14,7 @@ APPROVED_PDFS = {
     "tingle.html": (DOCS / "Tingle_Portfolio.pdf", 2),
     "wiki.html": (DOCS / "Wiki_Race_Portfolio.pdf", 3),
     "getout.html": (DOCS / "GetOut_Portfolio.pdf", 2),
+    "melly.html": (DOCS / "Melly_Portfolio.pdf", 2),
 }
 LIVE = "https://yu-hsh.github.io/Portfolio/"
 PAGES = [
@@ -293,7 +294,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--replace-approved-sections", action="store_true",
-        help="Update Tingle, Wiki Race and GetOut in the existing combined PDF; preserve other pages",
+        help="Update Tingle, Wiki Race, GetOut and Melly in the existing combined PDF; preserve other pages",
     )
     args = parser.parse_args()
     approved = _approved_readers()
